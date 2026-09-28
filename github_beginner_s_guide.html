@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Using GitHub - Beginner's Guide</title>
+    <style>
+        /* Modern CSS Custom Properties & Base Styles */
+        :root {
+            --bg-color: #0d1117;
+            --surface-color: #161b22;
+            --surface-hover: #1f242c;
+            --border-color: #30363d;
+            --border-muted: #21262d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --text-muted: #6e7681;
+            --accent-color: #2f81f7;
+            --accent-hover: #58a6ff;
+            --accent-subtle: rgba(56, 139, 253, 0.15);
+            --success-color: #238636;
+            --success-hover: #2ea043;
+            --code-bg: #11151c;
+            --quote-border: #30363d;
+            --badge-bg: #21262d;
+            --badge-text: #c9d1d9;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.4);
+            --radius-sm: 6px;
+            --radius-md: 10px;
+            --radius-lg: 16px;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, SF Mono, Menlo, Consolas, "Liberation Mono", monospace;
+            --transition-fast: 0.2s ease;
+        }
+
+        [data-theme="light"] {
+            --bg-color: #f6f8fa;
+            --surface-color: #ffffff;
+            --surface-hover: #f3f4f6;
+            --border-color: #d0d7de;
+            --border-muted: #eaeef2;
+            --text-primary: #1f2328;
+            --text-secondary: #636c76;
+            --text-muted: #8c959f;
+            --accent-color: #0969da;
+            --accent-hover: #1f6feb;
+            --accent-subtle: #ddf4ff;
+            --success-color: #1f883d;
+            --success-hover: #1a7f37;
+            --code-bg: #f6f8fa;
+            --quote-border: #d0d7de;
+            --badge-bg: #eff1f3;
+            --badge-text: #24292f;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            color: var(--accent-hover);
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        header {
+            background-color: var(--surface-color);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+        }
+
+        .header-container {
+            max-width: 1080px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem 0 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .github-icon {
+            fill: var(--text-primary);
+            width: 32px;
+            height: 32px;
+        }
+
+        .title-group h1 {
+            font-size: 1.35rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            font-weight: 500;
+            padding: 0.15rem 0.5rem;
+            border-radius: 12px;
+            background-color: var(--badge-bg);
+            color: var(--badge-text);
+            border: 1px solid var(--border-color);
+        }
+
+        .theme-toggle-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 0.4rem 0.75rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            transition: all var(--transition-fast);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--surface-hover);
+            border-color: var(--text-secondary);
+        }
+
+        /* Nav Tabs */
+        .nav-tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid transparent;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid transparent;
+            color: var(--text-secondary);
+            padding: 0.6rem 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            white-space: nowrap;
+            transition: all var(--transition-fast);
+        }
+
+        .tab-btn:hover {
+            color: var(--text-primary);
+            border-bottom-color: var(--border-color);
+        }
+
+        .tab-btn.active {
+            color: var(--text-primary);
+            border-bottom-color: #f78166;
+            font-weight: 600;
+        }
+
+        .container {
+            max-width: 1080px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+            flex: 1;
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, var(--surface-color) 0%, var(--bg-color) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .hero-banner p {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background-color: var(--surface-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow-sm);
+            transition: border-color var(--transition-fast);
+        }
+
+        .card:hover {
+            border-color: var(--text-muted);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-muted);
+            padding-bottom: 0.5rem;
+        }
+
+        .resource-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .resource-card {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform var(--transition-fast), border-color var(--transition-fast);
+        }
+
+        .resource-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent-hover);
+        }
+
+        .resource-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .resource-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+        }
+
+        .btn-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.4rem 0.8rem;
+            background-color: var(--accent-subtle);
+            color: var(--accent-hover);
+            border-radius: var(--radius-sm);
+            font-size: 0.85rem;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        .btn-link:hover {
+            text-decoration: none;
+            background-color: var(--accent-color);
+            color: #ffffff;
+        }
+
+        details.collapsible {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            margin-top: 1rem;
+        }
+
+        details.collapsible summary {
+            padding: 1rem 1.25rem;
+            font-weight: 600;
+            cursor: pointer;
+            user-select: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-primary);
+            list-style: none;
+        }
+
+        details.collapsible summary::-webkit-details-marker {
+            display: none;
+        }
+
+        details.collapsible summary::after {
+            content: '►';
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            transition: transform var(--transition-fast);
+        }
+
+        details.collapsible[open] summary::after {
+            transform: rotate(90deg);
+        }
+
+        details.collapsible .details-content {
+            padding: 1.25rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+        }
+
+        /* Snippet Table */
+        .snippet-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        .snippet-table th, .snippet-table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border-muted);
+        }
+
+        .snippet-table th {
+            color: var(--text-secondary);
+            font-weight: 600;
+            background-color: var(--bg-color);
+        }
+
+        .snippet-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .code-inline {
+            font-family: var(--font-mono);
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            padding: 0.15rem 0.4rem;
+            border-radius: 4px;
+            font-size: 0.85em;
+            color: var(--text-primary);
+        }
+
+        .code-block {
+            position: relative;
+            background-color: var(--code-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+            overflow-x: auto;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            background-color: var(--badge-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            transition: all var(--transition-fast);
+        }
+
+        .copy-btn:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        .steps-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            position: relative;
+            margin-top: 1rem;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 1.25rem;
+            align-items: flex-start;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background-color: var(--accent-subtle);
+            color: var(--accent-hover);
+            border: 1px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+            padding: 1.25rem;
+            flex: 1;
+        }
+
+        .step-content h4 {
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .step-content p {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .mock-ui-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background-color: var(--success-color);
+            color: #ffffff;
+            padding: 0.2rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .icon-btn-mock {
+            display: inline-flex;
+            align-items: center;
+            padding: 0.2rem 0.4rem;
+            background-color: var(--surface-hover);
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            color: var(--text-primary);
+            font-size: 0.85rem;
+        }
+
+        /* Troubleshooting callout box */
+        .callout-warning {
+            background-color: rgba(210, 153, 34, 0.1);
+            border: 1px solid rgba(210, 153, 34, 0.4);
+            border-left: 4px solid #d29922;
+            border-radius: var(--radius-sm);
+            padding: 1rem 1.25rem;
+            margin-top: 1.5rem;
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+        }
+
+        .callout-warning svg {
+            fill: #d29922;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .callout-warning div {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        /* Quote box styling */
+        blockquote {
+            border-left: 3px solid var(--quote-border);
+            padding-left: 1rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin: 0.75rem 0;
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            background-color: var(--surface-color);
+            padding: 1.5rem;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .footer-content {
+            max-width: 1080px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+
+        .authors {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 640px) {
+            .header-container {
+                padding: 1rem 1rem 0 1rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .resource-grid {
+                grid-template-columns: 1fr;
+            }
+            .step-item {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            .snippet-table th, .snippet-table td {
+                padding: 0.5rem;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body data-theme="dark">
+
+    <header>
+        <div class="header-container">
+            <div class="header-top">
+                <div class="brand">
+                    <svg class="github-icon" viewBox="0 0 16 16" version="1.1" aria-hidden="true">
+                        <path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path>
+                    </svg>
+                    <div class="title-group">
+                        <h1>Using-GitHub <span class="badge">Guide</span></h1>
+                    </div>
+                </div>
+                <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+                    <span id="themeIcon">☀️</span>
+                    <span id="themeText">Light Mode</span>
+                </button>
+            </div>
+
+            <nav class="nav-tabs" role="tablist">
+                <button class="tab-btn active" onclick="switchTab('overview')" role="tab" id="tab-overview">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 1.75C0 .784.784 0 1.75 0h12.5C15.216 0 16 .784 16 1.75v12.5A1.75 1.75 0 0114.25 16H1.75A1.75 1.75 0 010 14.25V1.75zm1.75-.25a.25.25 0 00-.25.25v12.5c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V1.75a.25.25 0 00-.25-.25H1.75zM3.5 3h9a.75.75 0 010 1.5h-9a.75.75 0 010-1.5zm0 3.5h9a.75.75 0 010 1.5h-9a.75.75 0 010-1.5zm0 3.5h5a.75.75 0 010 1.5h-5a.75.75 0 010-1.5z"/></svg>
+                    Overview
+                </button>
+                <button class="tab-btn" onclick="switchTab('tutorial')" role="tab" id="tab-tutorial">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M0 2.75C0 1.784.784 1 1.75 1h12.5c.966 0 1.75.784 1.75 1.75v10.5A1.75 1.75 0 0114.25 15H1.75A1.75 1.75 0 010 13.25V2.75zm1.75-.25a.25.25 0 00-.25.25v10.5c0 .138.112.25.25.25h12.5a.25.25 0 00.25-.25V2.75a.25.25 0 00-.25-.25H1.75zM7.25 8c0-.69.56-1.25 1.25-1.25h3.5a.75.75 0 010 1.5H8.5c-.138 0-.25.112-.25.25v2.5a.75.75 0 01-1.5 0V8z"/></svg>
+                    Tutorial & Resources
+                </button>
+                <button class="tab-btn" onclick="switchTab('create-repo')" role="tab" id="tab-create-repo">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-1 1v.672c.599.24 1 .825 1 1.503a1.75 1.75 0 11-3 0c0-.678.401-1.263 1-1.503V3.75A1.25 1.25 0 012 2.5zM4.5 1.5a1 1 0 00-1 1V11a2.5 2.5 0 011.5-.5h8V1.5H4.5z"/></svg>
+                    Creating a Repository
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- Hero Summary Section -->
+        <div class="hero-banner">
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.4rem;">Novice GitHub Walkthrough</h2>
+            <p>This is a basic how-to-guide, with resources, on using GitHub at a novice level. It is not an exhaustive explanation, but rather a simple walkthrough to get you started quickly.</p>
+        </div>
+
+        <!-- TAB 1: OVERVIEW -->
+        <div id="overview" class="tab-content active">
+            <div class="card">
+                <h3 class="card-title">
+                    <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8z"/><path d="M6.5 7.75A.75.75 0 017.25 7h1.5a.75.75 0 01.75.75v2.75h.5a.75.75 0 010 1.5h-3a.75.75 0 010-1.5h.5V8.5h-.5a.75.75 0 01-.75-.75zM8 6a1 1 0 100-2 1 1 0 000 2z"/></svg>
+                    Welcome to Using GitHub
+                </h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Whether you are hosting documentation, sharing code scripts, or managing personal projects, GitHub offers a reliable platform for version control.
+                </p>
+                <div class="resource-grid">
+                    <div class="resource-card">
+                        <div>
+                            <h3>Quickstart Tutorial</h3>
+                            <p>Follow GitHub's official step-by-step 'Hello World' project setup guide.</p>
+                        </div>
+                        <a href="https://docs.github.com/en/get-started/quickstart/hello-world" target="_blank" rel="noopener" class="btn-link">Explore Tutorial →</a>
+                    </div>
+                    <div class="resource-card">
+                        <div>
+                            <h3>Markdown Guide</h3>
+                            <p>Learn how to format text, add lists, links, and code blocks using Markdown.</p>
+                        </div>
+                        <a href="javascript:void(0)" onclick="switchTab('tutorial')" class="btn-link">View Cheat Sheet →</a>
+                    </div>
+                    <div class="resource-card">
+                        <div>
+                            <h3>New Repository</h3>
+                            <p>Learn the exact steps to create and configure your first GitHub repository.</p>
+                        </div>
+                        <a href="javascript:void(0)" onclick="switchTab('create-repo')" class="btn-link">Step-by-step Guide →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: TUTORIAL & RESOURCES -->
+        <div id="tutorial" class="tab-content">
+            <div class="card">
+                <h3 class="card-title">GitHub Tutorial & General Resources</h3>
+                <p style="color: var(--text-secondary);">
+                    GitHub offers a very user-friendly 
+                    <a href="https://docs.github.com/en/get-started/quickstart/hello-world" target="_blank" rel="noopener"><strong>'Hello World' tutorial</strong></a>, 
+                    which provides a basic run-through of using the site.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3 class="card-title">Markdown & HTML Basics</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    GitHub uses a common Markdown style in the creation of its repositories. This Markdown format is extremely similar to HyperText Markup Language (HTML). You don't need to know extensive HTML to use the site—in fact, you can get away with using a beginner Markdown cheat sheet!
+                </p>
+                <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1.5rem;">
+                    <a href="https://www.markdownguide.org/cheat-sheet/" target="_blank" rel="noopener" class="btn-link">
+                        Beginner Markdown Cheat Sheet ↗
+                    </a>
+                    <a href="https://www.sololearn.com/en/" target="_blank" rel="noopener" class="btn-link" style="background-color: var(--badge-bg); color: var(--text-primary);">
+                        Learn HTML on Sololearn ↗
+                    </a>
+                </div>
+
+                <!-- Interactive Formatting Collapsible -->
+                <details class="collapsible" open>
+                    <summary>A quick summary of useful formatting tools</summary>
+                    <div class="details-content">
+                        <table class="snippet-table">
+                            <thead>
+                                <tr>
+                                    <th>Formatting Goal</th>
+                                    <th>Syntax / Rule</th>
+                                    <th>Output Preview / Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Titles & Headers</strong></td>
+                                    <td><span class="code-inline"># Title</span> or <span class="code-inline">## Heading</span></td>
+                                    <td>Creates bold titles of various sizes. <em>Note: Leave a space after #</em></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Bulleted Lists</strong></td>
+                                    <td><span class="code-inline">* Item</span> or <span class="code-inline">- Item</span></td>
+                                    <td>Automatically formats as a bullet point.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Italics</strong></td>
+                                    <td><span class="code-inline">*italic text*</span></td>
+                                    <td>Italicizes text (no spaces inside asterisks).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Code Blocks / Boxes</strong></td>
+                                    <td><span class="code-inline">```</span> or <span class="code-inline">`code`</span></td>
+                                    <td>
+                                        Creates a grey box around lines or single words. Perfect for commands to copy/paste into interfaces or scripts.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Quotes & Comments</strong></td>
+                                    <td><span class="code-inline">&gt; Quoted text</span></td>
+                                    <td>
+                                        Makes a quote block. Useful for explanatory comments or noting items to revisit later.
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Hyperlinks</strong></td>
+                                    <td><span class="code-inline">[Title](URL)</span></td>
+                                    <td>Paste link, highlight it, press <kbd class="code-inline">Ctrl + V</kbd>, and format with square/round brackets.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Inserting Images</strong></td>
+                                    <td>Paste image directly</td>
+                                    <td>Images can simply be pasted into the Markdown editor directly from your clipboard.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <!-- Example Code Copy Block -->
+                        <div style="margin-top: 1.5rem;">
+                            <span style="font-size: 0.85rem; color: var(--text-secondary); font-weight: 600;">Sample Markdown Block:</span>
+                            <div class="code-block" id="markdownSnippet">
+                                <button class="copy-btn" onclick="copyCode('markdownSnippet')">Copy</button>
+# Project Title
+
+## Subheading
+* Bullet item 1
+* Bullet item 2
+
+> This is a blockquote comment explaining a command.
+
+```bash
+# Example command
+git status
+```
+                            </div>
+                        </div>
+                    </div>
+                </details>
+            </div>
+        </div>
+
+        <!-- TAB 3: CREATING A REPOSITORY -->
+        <div id="create-repo" class="tab-content">
+            <div class="card">
+                <h3 class="card-title">How to Create a New Repository</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Follow this step-by-step procedure to set up and manage your repository files.
+                </p>
+
+                <div class="steps-timeline">
+                    <!-- Step 1 -->
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Create and Name the Repository</h4>
+                            <p>
+                                Click on the <span class="mock-ui-badge">+</span> icon towards the top right of GitHub, select <strong>New repository</strong>, give it a name, make it <strong>Private</strong>, and make sure to check <strong>Add a README file</strong>.
+                            </p>
+                            <p style="margin-top: 0.5rem;">
+                                To modify the README file, click on the pen icon 
+                                <span class="icon-btn-mock" title="Edit file icon">✏️ Edit</span> 
+                                located just above the file content on the right.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Save / Commit Your Changes</h4>
+                            <p>
+                                To save your updates, click on the <span class="mock-ui-badge" style="background-color: var(--success-color);">Commit changes...</span> button (or the key icon in legacy interfaces). Select this in the confirmation modal that pops up—there's no mandatory need to fill in extra details for minor edits.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Upload Additional Files</h4>
+                            <p>
+                                Click on <strong>Add file</strong> | <strong>Upload files</strong> to add any extra assets or documentation to your repository. This could include tutorial PDFs, original papers, or code scripts (e.g., an R script).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Troubleshooting Display Issues</h4>
+                            <p>
+                                <em>If your changes aren't showing immediately:</em> click on the pen icon again, enter an empty line using <kbd class="code-inline">Enter</kbd>, delete it again, and re-commit.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting Tip Callout -->
+                <div class="callout-warning">
+                    <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 1.754a.25.25 0 00-.44 0L1.698 13.132a.25.25 0 00.22.368h12.164a.25.25 0 00.22-.368L8.22 1.754zm-1.763-.707c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0114.082 15H1.918a1.75 1.75 0 01-1.543-2.575L6.457 1.047zM9 11a1 1 0 11-2 0 1 1 0 012 0zm-.25-5.25a.75.75 0 00-1.5 0v2.5a.75.75 0 001.5 0v-2.5z"></path></svg>
+                    <div>
+                        <strong>Pro-Tip for Novices:</strong> Always ensure your README file is at the root of the repository. GitHub automatically renders it as the homepage for your project!
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="authors">
+                <span>Written by</span>
+                <strong>Matthew G. Adair</strong> & <strong>Peter Teske</strong>
+            </div>
+            <div>Converted to HTML with GitHub Modern Styling</div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // Tab Switcher Logic
+        function switchTab(tabId) {
+            // Remove active class from all tabs and contents
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Set active current tab and content
+            const selectedTab = document.getElementById(`tab-${tabId}`);
+            const selectedContent = document.getElementById(tabId);
+
+            if (selectedTab && selectedContent) {
+                selectedTab.classList.add('active');
+                selectedContent.classList.add('active');
+            }
+        }
+
+        // Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const themeText = document.getElementById('themeText');
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            if (currentTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'light');
+                themeIcon.textContent = '🌙';
+                themeText.textContent = 'Dark Mode';
+            } else {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.textContent = '☀️';
+                themeText.textContent = 'Light Mode';
+            }
+        });
+
+        // Copy to Clipboard Utility
+        function copyCode(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            // Clone node to avoid copying the button text
+            const clone = container.cloneNode(true);
+            const button = clone.querySelector('.copy-btn');
+            if (button) button.remove();
+
+            const textToCopy = clone.innerText.trim();
+
+            // Fallback execCommand for iframe compatibility
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                const btn = container.querySelector('.copy-btn');
+                if (btn) {
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Copied!';
+                    btn.style.color = '#3fb950';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.color = '';
+                    }, 2000);
+                }
+            } catch (err) {
+                console.error('Failed to copy text: ', err);
+            } finally {
+                document.body.removeChild(textarea);
+            }
+        }
+    </script>
+</body>
+</html>
