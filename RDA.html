@@ -377,7 +377,7 @@ footer{font-size:.9rem;color:var(--text-secondary)}
       <button class="tab-btn active" onclick="switchTab('overview')" role="tab" id="tab-overview">Overview</button>
       <button class="tab-btn" onclick="switchTab('tutorial')" role="tab" id="tab-tutorial">Data Preparation</button>
       <button class="tab-btn" onclick="switchTab('steps')" role="tab" id="tab-steps">Step-by-step Guide</button>
-      <button class="tab-btn" onclick="switchTab('script')" role="tab" id="tab-script">Full Script Example</button>
+      <button class="tab-btn" onclick="switchTab('script')" role="tab" id="tab-script">Worked Example</button>
     </nav>
   </div>
 </header>
@@ -413,7 +413,7 @@ library(tidyverse)</div>
           <a href="javascript:void(0)" onclick="switchTab('steps')" class="btn-link">Start the steps &rarr;</a>
         </div>
         <div class="resource-card">
-          <div><h3>Full Script Example</h3><p>View and copy the complete example R script, including outlier extraction and candidate SNP plotting.</p></div>
+          <div><h3>Worked Example</h3><p>Download the example input files and view or copy the complete R script, including outlier extraction and candidate SNP plotting.</p></div>
           <a href="javascript:void(0)" onclick="switchTab('script')" class="btn-link">Open script &rarr;</a>
         </div>
       </div>
@@ -682,7 +682,7 @@ legend("bottomright", legend=levels(region), bty="n", col="gray32", pch=21, cex=
           <div class="step-number">5</div>
           <div class="step-content">
             <h4>Export the outlier SNPs</h4>
-            <p>Use the candidate outlier detection code from the full example script to extract SNP loadings, identify outliers beyond &plusmn;3 SD from the mean loading on each constrained axis, correlate them with your predictors, and remove duplicate detections. See the <strong>Full Script Example</strong> tab for the complete script (note: check the object/predictor names such as <code class="code-inline">Sasa.rda</code> vs <code class="code-inline">Sasa4.rda</code> and your own column names before running).</p>
+            <p>Use the candidate outlier detection code from the full example script to extract SNP loadings, identify outliers beyond &plusmn;3 SD from the mean loading on each constrained axis, correlate them with your predictors, and remove duplicate detections. See the <strong>Worked Example</strong> tab for the complete script (note: check the object/predictor names such as <code class="code-inline">Sasa.rda</code> vs <code class="code-inline">Sasa4.rda</code> and your own column names before running).</p>
           </div>
         </div>
 
@@ -690,8 +690,29 @@ legend("bottomright", legend=levels(region), bty="n", col="gray32", pch=21, cex=
     </div>
   </div>
 
-  <!-- TAB 4: FULL SCRIPT EXAMPLE -->
+  <!-- TAB 4: WORKED EXAMPLE -->
   <div id="script" class="tab-content">
+    <div class="card">
+      <h3 class="card-title">Example input files</h3>
+      <p>Download the example dataset files below to follow along with the worked example in RStudio (keep both files in the same working directory):</p>
+      <div class="resource-grid">
+        <div class="resource-card">
+          <div>
+            <h3>Sasa4_34pops.stru</h3>
+            <p>SNP genotype dataset in STRUCTURE format (202 individuals, 8,296 SNPs).</p>
+          </div>
+          <a href="Sasa4_34pops.stru" download="Sasa4_34pops.stru" class="btn-link">Download .stru &darr;</a>
+        </div>
+        <div class="resource-card">
+          <div>
+            <h3>Sasa4_metadata_34sites_3regions.csv</h3>
+            <p>Environmental metadata spreadsheet in CSV format for the 34 sites across 3 regions.</p>
+          </div>
+          <a href="Sasa4_metadata_34sites_3regions.csv" download="Sasa4_metadata_34sites_3regions.csv" class="btn-link">Download .csv &darr;</a>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <h3 class="card-title">Complete R script example</h3>
       <p>Below is the complete reference script from <code class="code-inline">Script Example.txt</code>, including candidate SNP extraction and colour-coded outlier plotting.</p>
