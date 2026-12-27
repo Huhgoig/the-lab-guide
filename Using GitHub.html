@@ -592,7 +592,8 @@
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-1 1v.672c.599.24 1 .825 1 1.503a1.75 1.75 0 11-3 0c0-.678.401-1.263 1-1.503V3.75A1.25 1.25 0 012 2.5zM4.5 1.5a1 1 0 00-1 1V11a2.5 2.5 0 011.5-.5h8V1.5H4.5z"/></svg>
                     Creating a Repository
                 </button>
-            </nav>
+            <button class="tab-btn" onclick="switchTab('everyday')" role="tab" id="tab-everyday">Everyday use</button>
+</nav>
         </div>
     </header>
 
@@ -638,7 +639,8 @@
                     </div>
                 </div>
             </div>
-        </div>
+        <div class="card"><h3 class="card-title">Key terms</h3><ul style="padding-left:1.25rem"><li style="margin-bottom:.4rem"><strong>Repository (repo):</strong> a project folder that keeps the history of its files.</li><li style="margin-bottom:.4rem"><strong>Commit:</strong> a saved set of changes, with a short message saying what changed.</li><li style="margin-bottom:.4rem"><strong>Branch:</strong> a separate line of work, so you can try changes without touching <code class="code-inline">main</code>.</li><li style="margin-bottom:.4rem"><strong>Pull request:</strong> a proposal to merge a branch, which others can review first.</li><li style="margin-bottom:.4rem"><strong>Clone:</strong> a copy of a repository on your own computer.</li><li style="margin-bottom:.4rem"><strong>Pull and push:</strong> download others’ commits, and upload yours.</li></ul></div>
+</div>
 
         <!-- TAB 2: TUTORIAL & RESOURCES -->
         <div id="tutorial" class="tab-content">
@@ -710,7 +712,7 @@
                                 <tr>
                                     <td><strong>Hyperlinks</strong></td>
                                     <td><span class="code-inline">[Title](URL)</span></td>
-                                    <td>Paste link, highlight it, press <kbd class="code-inline">Ctrl + V</kbd>, and format with square/round brackets.</td>
+                                    <td>Put the text in square brackets, then the address in round brackets. Or highlight some text and paste a link over it.</td>
                                 </tr>
                                 <tr>
                                     <td><strong>Inserting Images</strong></td>
@@ -792,10 +794,7 @@ git status
                     <div class="step-item">
                         <div class="step-number">4</div>
                         <div class="step-content">
-                            <h4>Troubleshooting Display Issues</h4>
-                            <p>
-                                <em>If your changes aren't showing immediately:</em> click on the pen icon again, enter an empty line using <kbd class="code-inline">Enter</kbd>, delete it again, and re-commit.
-                            </p>
+                            <h4>Check how it looks</h4><p>Open the <strong>Preview</strong> tab before committing. If an old version still shows afterwards, refresh the page.</p>
                         </div>
                     </div>
                 </div>
@@ -810,7 +809,19 @@ git status
             </div>
         </div>
 
-    </main>
+    <div id="everyday" class="tab-content">
+<div class="card"><h3 class="card-title">Edit, upload and recover files in the browser</h3><ul style="padding-left:1.25rem"><li style="margin-bottom:.4rem"><strong>Edit:</strong> open the file, click the pencil icon, make your change, then choose <strong>Commit changes</strong>.</li><li style="margin-bottom:.4rem"><strong>Rename or move:</strong> edit the file and change the name at the top. Typing <code class="code-inline">folder/</code> before the name moves it into a folder.</li><li style="margin-bottom:.4rem"><strong>Upload:</strong> choose <strong>Add file &gt; Upload files</strong>. The browser limit is 25 MB per file.</li><li style="margin-bottom:.4rem"><strong>Recover:</strong> open a file and choose <strong>History</strong> to see and copy earlier versions.</li></ul></div>
+<div class="card"><h3 class="card-title">Working from your computer</h3><p>Install Git (or GitHub Desktop if you prefer buttons), then copy the repository address from the green <strong>Code</strong> button.</p><div class="code-block">git clone REPOSITORY_URL
+cd REPOSITORY_NAME
+git pull
+git status
+git add my_script.R
+git commit -m "Add filtering step to my_script"
+git push</div><p>Pull before you start work. Command-line sign-in needs a personal access token or an SSH key, not your account password.</p></div>
+<div class="card"><h3 class="card-title">Good practice for lab scripts</h3><ul style="padding-left:1.25rem"><li style="margin-bottom:.4rem">Give each repository a README saying what the script does, what input it needs, how to run it and who to ask.</li><li style="margin-bottom:.4rem">Record software versions and an example command.</li><li style="margin-bottom:.4rem">Write specific commit messages, such as “Fix sample ID column”, not “update”.</li><li style="margin-bottom:.4rem">Never commit passwords, tokens, private keys or sensitive data, including locality data for threatened species. Deleting a file does not remove it from the history.</li><li style="margin-bottom:.4rem">Keep large sequence files (FASTQ, BAM) out of GitHub. Git blocks files over 100 MB, so record where the data are stored.</li></ul></div>
+<div class="card"><h3 class="card-title">If a web page shows a 404 error</h3><ul style="padding-left:1.25rem"><li style="margin-bottom:.4rem">Check the filename matches the link exactly, including capitals and spaces.</li><li style="margin-bottom:.4rem">Check the file is in the right folder and on the published branch.</li><li style="margin-bottom:.4rem">Wait a few minutes, check the <strong>Actions</strong> tab for a failed run, then force a refresh.</li></ul></div>
+</div>
+</main>
 
     <footer>
         <div class="footer-content">
