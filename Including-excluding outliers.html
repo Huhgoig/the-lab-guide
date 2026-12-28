@@ -730,7 +730,7 @@ header {
         <div class="step-content">
           <h4>Complete SNP dataset (STRUCTURE format)</h4>
           <p>Here&rsquo;s an example of the complete SNP file in Excel format. Sample names are in column 1 and site numbers in column 2; all other columns contain the SNPs. Simply copy this and paste it into an empty TextPad file (give it the <code class="code-inline">str.txt</code> extension):</p>
-          <img class="guide-img" src="outliers-image-1.png" alt="Example of the complete SNP file in Excel format with sample names in column 1, site numbers in column 2, and SNPs in subsequent columns">
+          <img class="guide-img" src="outliers-resources/outliers-image-1.png" alt="Example of the complete SNP file in Excel format with sample names in column 1, site numbers in column 2, and SNPs in subsequent columns">
         </div>
       </div>
 
@@ -750,14 +750,14 @@ SNP150
 SNP170</div>
           <p style="margin-top:0.75rem">Some programs only output the number of the SNP (e.g. <code class="code-inline">1</code> instead of <code class="code-inline">SNP1</code>); that is also OK for STRUCTURE and other applications. If you want to use the STRUCTURE format shown above, open the list of outliers in Excel as follows:</p>
           <p style="margin-top:0.5rem">Have an Excel file open, and select <strong>Open</strong>. Navigate to your folder, and change the default file type to open from Excel to <code class="code-inline">All Files(*.*)</code> to see the text file. Select <strong>Delimited</strong> and click <strong>Next</strong>:</p>
-          <img class="guide-img" src="outliers-image-2.png" alt="Excel Text Import Wizard Step 1 of 3 showing Delimited selected">
+          <img class="guide-img" src="outliers-resources/outliers-image-2.png" alt="Excel Text Import Wizard Step 1 of 3 showing Delimited selected">
 
           <p style="margin-top:0.75rem">By selecting <strong>&ldquo;Tab&rdquo;</strong> as the delimiter, you should see something like this:</p>
-          <img class="guide-img" src="outliers-image-3.png" alt="Excel Text Import Wizard Step 2 of 3 showing Tab selected as the delimiter">
+          <img class="guide-img" src="outliers-resources/outliers-image-3.png" alt="Excel Text Import Wizard Step 2 of 3 showing Tab selected as the delimiter">
 
           <p style="margin-top:0.75rem">Click <strong>Next</strong> and <strong>Finish</strong>.</p>
           <p style="margin-top:0.5rem">Then add a new column to the front of the resulting worksheet and type the word <code class="code-inline">SNP</code> into the first field, then copy it all the way down to where the SNP number ends. In a third column, type the <code class="code-inline">=concatenate(A1,B1)</code> etc. function to merge the two columns (again, copy this all the way down), and lastly, copy this column of formulas and paste it into a fourth column using <strong>Paste | Values</strong>. This column can then simply be copied and pasted into an empty TextPad file.</p>
-          <img class="guide-img" src="outliers-image-4.png" alt="Excel worksheet showing SNP in column A, SNP numbers in column B, CONCATENATE formula in column C, and pasted values in column D">
+          <img class="guide-img" src="outliers-resources/outliers-image-4.png" alt="Excel worksheet showing SNP in column A, SNP numbers in column B, CONCATENATE formula in column C, and pasted values in column D">
         </div>
       </div>
 
