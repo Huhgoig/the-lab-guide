@@ -731,7 +731,7 @@ header {
   <div class="card">
     <h3 class="card-title">project_data</h3>
     <p>This is a structure file in the following format:</p>
-    <img class="guide-img" src="structure-image-1.png" alt="Example of a STRUCTURE project_data file in Excel showing individual IDs in column A, sampling site numbers in column B, marker names in row 1, and numeric alleles with -9 for missing data">
+    <img class="guide-img" src="structure-resources/structure-image-1.png" alt="Example of a STRUCTURE project_data file in Excel showing individual IDs in column A, sampling site numbers in column B, marker names in row 1, and numeric alleles with -9 for missing data">
     <p style="margin-top:0.75rem">Note how the first column contains the names of each individual (each in two rows, this is why each individual is listed twice), the second column contains the number of the sampling site where the individual was fund (in this case, they&rsquo;re all from site 1), the first row contains marker names (in this case, outlier SNPs), and the rest of the fields contain nucleotides represented by numbers 1&ndash;4, with <code class="code-inline">-9</code> indicating missing data.</p>
     <p style="margin-top:0.75rem">Before you carry on, count how many individuals and how many markers you have, we need this information for the next step. Number of individuals: take the row number of the second row of the last individual (19 in this case), subtract 1 (the empty field on top) and divide the remaining 18 by 2 (as each individual is on two rows). So this this case, we have 9 individuals.</p>
     <p style="margin-top:0.75rem">Number of markers: type <code class="code-inline">=counta(c1:h1)</code> into one of the empty fields on the left (delete this afterwards). It&rsquo;s easy here, but if you have thousands of loci, you need this formula. In this case, we have 6 markers.</p>
@@ -876,7 +876,7 @@ module add structure/2.3.4</div>
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
       <div>If it immediately gives you an error message, and you are certain that everything should be fine, please check if you have saved your <code class="code-inline">project_data</code> file in PC or UNIX format. PC includes additional invisible characters that are picked up as extra rows or characters that differ from what is specific in <code class="code-inline">mainparams</code>.</div>
     </div>
-    <img class="guide-img" src="structure-image-2.png" alt="TextPad Save As dialog showing File name set to project_data, Line ending set to UNIX, and Encoding set to ANSI">
+    <img class="guide-img" src="structure-resources/structure-image-2.png" alt="TextPad Save As dialog showing File name set to project_data, Line ending set to UNIX, and Encoding set to ANSI">
   </div>
 </div>
 
@@ -892,21 +892,21 @@ module add structure/2.3.4</div>
           <h3>project_data.txt</h3>
           <p>Example STRUCTURE genotype dataset in UNIX tab-delimited format.</p>
         </div>
-        <a href="project_data.txt" download class="btn-link">Download project_data.txt &darr;</a>
+        <a href="structure-resources/project_data.txt" download class="btn-link">Download project_data.txt &darr;</a>
       </div>
       <div class="resource-card">
         <div>
           <h3>mainparams.txt</h3>
           <p>Example main parameter file configured for <code class="code-inline">LOCPRIOR</code>, <code class="code-inline">NUMINDS 202</code>, and <code class="code-inline">NUMLOCI 483</code>.</p>
         </div>
-        <a href="mainparams.txt" download class="btn-link">Download mainparams.txt &darr;</a>
+        <a href="structure-resources/mainparams.txt" download class="btn-link">Download mainparams.txt &darr;</a>
       </div>
       <div class="resource-card">
         <div>
           <h3>extraparams.txt</h3>
           <p>Minimal extra parameters file containing only <code class="code-inline">\</code>.</p>
         </div>
-        <a href="extraparams.txt" download class="btn-link">Download extraparams.txt &darr;</a>
+        <a href="structure-resources/extraparams.txt" download class="btn-link">Download extraparams.txt &darr;</a>
       </div>
     </div>
 
