@@ -493,7 +493,7 @@ library(tidyverse)</div>
       </table>
       <p>It then informs you that it is converting your file: <code class="code-inline">Converting data from a STRUCTURE .stru file to a genind object...</code></p>
       <p style="margin-top:0.5rem">If this was successful, the following will appear on the top right:</p>
-      <img class="guide-img" src="rda-image-1.png" alt="RStudio environment showing converted genind object">
+      <img class="guide-img" src="rda-resources/rda-image-1.png" alt="RStudio environment showing converted genind object">
 
       <p style="margin-top:0.85rem">Convert this into a matrix of genotypes:</p>
       <div class="code-block" id="c4"><button class="copy-btn" onclick="copyCode('c4')">Copy</button>gen &lt;- as.matrix(dat)</div>
@@ -507,7 +507,7 @@ library(tidyverse)</div>
     <div class="card">
       <h3 class="card-title">Upload the environmental data</h3>
       <p>Next, we load the metadata. You need to save your Excel file in <code class="code-inline">.csv</code> format.</p>
-      <img class="guide-img" src="rda-image-2.png" alt="Environmental metadata spreadsheet saved in CSV format">
+      <img class="guide-img" src="rda-resources/rda-image-2.png" alt="Environmental metadata spreadsheet saved in CSV format">
       <p>Use this command to load it:</p>
       <div class="code-block" id="c7"><button class="copy-btn" onclick="copyCode('c7')">Copy</button>env &lt;- read.csv("Sasa4_metadata_34sites_3regions.csv")</div>
       <p style="margin-top:0.65rem">Use <code class="code-inline">str(env)</code> to have a look at the structure of the data frame. In my case, there are some weird extra rows/columns at the end (<code class="code-inline">X</code> and <code class="code-inline">X.1</code>) — go back to the CSV and delete whatever is there:</p>
@@ -597,13 +597,13 @@ env$site &lt;- as.character(env$site)</div>
       <h3 class="card-title">Identification of strongly correlated environmental variables</h3>
       <p>To avoid including too many variables that are strongly correlated with each other, construct a pairwise correlation matrix. The following includes only columns 6–12 from the data matrix, because site names, regions and coordinates are not environmental variables:</p>
       <div class="code-block" id="c14"><button class="copy-btn" onclick="copyCode('c14')">Copy</button>pairs.panels(env[,6:12], scale=T)</div>
-      <img class="guide-img" src="rda-image-3.png" alt="Pairwise correlation matrix of all seven environmental variables">
+      <img class="guide-img" src="rda-resources/rda-image-3.png" alt="Pairwise correlation matrix of all seven environmental variables">
       <p>The numbers in the top right triangle are of most interest. Any pairs where <code class="code-inline">|r| &gt; 0.7</code> are strongly correlated (either positively or negatively), so one member of each pair should be excluded. In this case, e.g. <code class="code-inline">min5sst</code> and <code class="code-inline">salinity</code> are OK (0.61), as are <code class="code-inline">salinity</code> and <code class="code-inline">N</code> (-0.32), <code class="code-inline">salinity</code> and <code class="code-inline">P</code> (-0.49), as well as <code class="code-inline">salinity</code> and <code class="code-inline">Si</code> (-0.53).</p>
       <p style="margin-top:0.65rem">We will keep only <code class="code-inline">min5sst</code>, <code class="code-inline">salinity</code> and <code class="code-inline">N</code>. Remove all others using the following (note that the reduced predictor variable dataset <em>pred</em> will hereafter be the dataset to use instead of <em>env</em>):</p>
       <div class="code-block" id="c15"><button class="copy-btn" onclick="copyCode('c15')">Copy</button>pred &lt;- subset(env, select=-c(max5sst,O2,P,Si))</div>
       <p style="margin-top:0.65rem">Redraw the correlation plot (note how the first 5 columns are again excluded, reducing the environmental variables from columns 6–12 down to 6–8):</p>
       <div class="code-block" id="c16"><button class="copy-btn" onclick="copyCode('c16')">Copy</button>pairs.panels(pred[,6:8], scale=T)</div>
-      <img class="guide-img" src="rda-image-4.png" alt="Reduced pairwise correlation matrix for min5sst, salinity, and N">
+      <img class="guide-img" src="rda-resources/rda-image-4.png" alt="Reduced pairwise correlation matrix for min5sst, salinity, and N">
       <p>Variables <code class="code-inline">min5sst</code> and <code class="code-inline">N</code> are obviously strongly negatively correlated, but we have so few left that we'll keep both.</p>
       <p style="margin-top:0.65rem">Finally, specify that the <em>pred</em> dataset to be used further includes only the selected environmental variables (not individual, site, etc.):</p>
       <div class="code-block" id="c17"><button class="copy-btn" onclick="copyCode('c17')">Copy</button>pred &lt;- pred[,6:8]</div>
@@ -658,7 +658,7 @@ $adj.r.squared
             <div class="code-block" id="c22"><button class="copy-btn" onclick="copyCode('c22')">Copy</button>summary(eigenvals(Sasa4.rda, model = "constrained"))
 screeplot(Sasa4.rda)</div>
             <p>This is usually a good way to get an idea how many RDAs to include (e.g. when there's a major change for the first 3 and then it levels off, use the first 3; see the <a href="https://popgen.nescent.org/2018-03-27_RDA_GEA.html" target="_blank" rel="noopener noreferrer">original tutorial</a>). In our case, we'll continue to use all of them:</p>
-            <img class="guide-img" src="rda-image-5.png" alt="Screeplot of RDA eigenvalues">
+            <img class="guide-img" src="rda-resources/rda-image-5.png" alt="Screeplot of RDA eigenvalues">
             <p>Skip the part about <code class="code-inline">sign.full</code> in the tutorial; rather look at the individual axes.</p>
             <div class="callout-warning">
               <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.982 1.566a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767L8.982 1.566zM8 5c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 5.995A.905.905 0 0 1 8 5zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
@@ -686,7 +686,7 @@ screeplot(Sasa4.rda)</div>
             <h4>Plot a basic RDA</h4>
             <div class="code-block" id="c26"><button class="copy-btn" onclick="copyCode('c26')">Copy</button>plot(Sasa4.rda, scaling=3)</div>
             <p>By default, this plots the first two axes (RDA1 and RDA2). Note how the <code class="code-inline">min5sst</code> and <code class="code-inline">salinity</code> arrows are almost perpendicular, and <code class="code-inline">N</code> points in the opposite direction to <code class="code-inline">min5sst</code> (since it's strongly negatively correlated):</p>
-            <img class="guide-img" src="rda-image-6.png" alt="Basic RDA plot of axes 1 and 2">
+            <img class="guide-img" src="rda-resources/rda-image-6.png" alt="Basic RDA plot of axes 1 and 2">
             <p>If you want to check RDA1 vs. RDA3, use this one (it doesn't really add much):</p>
             <div class="code-block" id="c27"><button class="copy-btn" onclick="copyCode('c27')">Copy</button>plot(Sasa4.rda, choices = c(1, 3), scaling=3)</div>
           </div>
@@ -720,7 +720,7 @@ points(Sasa4.rda, display="species", pch=20, cex=0.7, col="gray32", scaling=3)  
 points(Sasa4.rda, display="sites", pch=21, cex=1.3, col="gray32", scaling=3, bg=bg[region]) # the individuals
 text(Sasa4.rda, scaling=3, display="bp", col="#0868ac", cex=1)                              # the predictors
 legend("bottomright", legend=levels(region), bty="n", col="gray32", pch=21, cex=1, pt.bg=bg) # topleft might be better since this is already crowded</div>
-            <img class="guide-img" src="rda-image-7.png" alt="Coloured RDA plot showing individuals grouped by region">
+            <img class="guide-img" src="rda-resources/rda-image-7.png" alt="Coloured RDA plot showing individuals grouped by region">
           </div>
         </div>
 
@@ -747,14 +747,14 @@ legend("bottomright", legend=levels(region), bty="n", col="gray32", pch=21, cex=
             <h3>Sasa4_34pops.stru</h3>
             <p>SNP genotype dataset in STRUCTURE format (202 individuals, 8,296 SNPs).</p>
           </div>
-          <a href="Sasa4_34pops.stru" download="Sasa4_34pops.stru" class="btn-link">Download .stru &darr;</a>
+          <a href="rda-resources/Sasa4_34pops.stru" download="Sasa4_34pops.stru" class="btn-link">Download .stru &darr;</a>
         </div>
         <div class="resource-card">
           <div>
             <h3>Sasa4_metadata_34sites_3regions.csv</h3>
             <p>Environmental metadata spreadsheet in CSV format for the 34 sites across 3 regions.</p>
           </div>
-          <a href="Sasa4_metadata_34sites_3regions.csv" download="Sasa4_metadata_34sites_3regions.csv" class="btn-link">Download .csv &darr;</a>
+          <a href="rda-resources/Sasa4_metadata_34sites_3regions.csv" download="Sasa4_metadata_34sites_3regions.csv" class="btn-link">Download .csv &darr;</a>
         </div>
       </div>
     </div>
