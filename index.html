@@ -44,6 +44,13 @@ footer{font-size:.9rem}
 body{overflow-wrap:break-word;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 li a{display:inline-block;padding:2px 0}
 @media(max-width:640px){.wrap,.hero-banner .wrap,.footer-banner .wrap{padding:16px}h1{font-size:1.45rem}.logo-left{width:140px}.logo-right{width:160px}section{grid-template-columns:1fr;gap:14px;padding:18px 16px 4px}.footer-grid{grid-template-columns:1fr;gap:14px}}
+.latest{margin:32px 0 8px}.latest h2{text-align:center;font-size:1.5rem;margin-bottom:16px}
+.papers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:14px}
+.paper{display:flex;flex-direction:column;gap:8px;background:#101012;border-radius:12px;border-top:3px solid var(--o);padding:18px}
+.paper h3{margin:0;color:#fff;font-size:1rem;line-height:1.35}.paper p{margin:0;font-size:.9rem}
+.paper .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 16px}
+.paper.empty{border-top-color:var(--line);justify-content:center;text-align:center;min-height:120px}
+.refs .paper{margin:0 0 14px}
 </style>
 </head>
 <body>
@@ -59,17 +66,19 @@ li a{display:inline-block;padding:2px 0}
 <div class="wrap">
 <main>
 <!-- Each guide file is named after its link text; %20 stands for a space -->
-<section><h2>Introductory pages</h2><ul><li><a href="Using%20GitHub.html">Using GitHub</a><span>A brief guide to using GitHub as an effective tool</span></li><li><a href="UNIX%20command%20line%20scripting.html">UNIX command line scripting</a><span>The basics of interacting with a command line interface</span></li><li><a href="SSH%20keys.html">SSH keys</a><span>The creation and configuration of secure shell keys</span></li><li><a href="SPSS.html">SPSS</a><span>Implementing statistical analysis in SPSS</span></li><li><a href="Using%20a%20shell.html">Using a shell</a><span>A quick guide to set up and use a shell, such as PuTTY</span></li></ul></section>
+<section><h2>Introductory pages</h2><ul><li><a href="Using%20GitHub.html">Using GitHub</a><span>A brief guide to using GitHub as an effective tool</span></li><li><a href="UNIX%20command%20line%20scripting.html">UNIX command line scripting</a><span>The basics of interacting with a command line interface</span></li><li><a href="SSH%20keys.html">SSH keys</a><span>The creation and configuration of secure shell keys</span></li><li><a href="SPSS.html">SPSS</a><span>Implementing statistical analysis in SPSS</span></li><li><a href="Using%20a%20shell.html">Using a shell</a><span>A quick guide to set up shell commands</span></li></ul></section>
 <section><h2>Lab work resources</h2><ul><li><a href="PCRs.html">PCRs</a><span>Instructions for running PCRs, with conversion tables for master mix creation</span></li></ul></section>
-<section><h2>Basic applications</h2><ul><li><a href="FileZilla.html">FileZilla</a><span>Transfer files between an HPC and your local computer</span></li><li><a href="R%20and%20RStudio.html">R and RStudio</a><span>A basic guide to base functionality in R and RStudio</span></li></ul></section>
-<section><h2>Submitting data to repositories</h2><ul><li><a href="Sanger%20data%20to%20GenBank.html">Sanger data to GenBank</a><span>Checking and submitting COI and other Sanger sequences</span></li><li><a href="Mitogenome%20to%20GenBank.html">Mitogenome to GenBank</a><span>Checking and submitting mitogenomes</span><li><a href="BOLD%20submission.html">BOLD submission</a><span>Checking and submitting sequence data to BOLD</span></li></ul></section>
-<section><h2>Genome assemblies</h2><ul><li><a href="ipyrad.html">ipyrad</a><span>Assembly of reduced representation data</span></li></ul></section>
+<section><h2>Basic applications</h2><ul><li><a href="PuTTY.html">PuTTY</a></li><li><a href="FileZilla.html">FileZilla</a></li><li><a href="R%20and%20RStudio.html">R and RStudio</a><span>A basic guide to base functionality in R and RStudio</span></li></ul></section>
+<section><h2>Submitting data to online repositories</h2><ul><li><a href="Submitting%20Sanger%20sequencing%20data%20to%20GenBank.html">Submitting Sanger sequencing data to GenBank</a><span>Checking and submitting COI and other Sanger sequences</span></li><li><a href="Submitting%20mitogenome%20sequencing%20data%20to%20GenBank.html">Submitting mitogenome sequencing data to GenBank</a></li><li><a href="BOLD%20submission.html">BOLD submission</a></li></ul></section>
+<section><h2>Genome assemblies</h2><ul><li><a href="ipyrad.html">ipyrad</a><span>Assembly of reduced representation data</span></li><li><a href="Pipeline%20workflow%20for%20whole%20genome%20sequencing%20data.html">Pipeline workflow for whole genome sequencing data</a></li></ul></section>
 <section><h2>Identifying outlier loci</h2><ul><li><a href="gINLAnd.html">gINLAnd</a><span>Detects SNPs under environmental selection while accounting for geographic distance (single environmental variables only)</span></li><li><a href="RDA.html">RDA</a><span>Detects loci under environmental selection (multiple variables)</span></li><li><a href="BayeScan.html">BayeScan</a><span>Detects outlier SNPs based on Fst</span></li><li><a href="Including-excluding%20outliers.html">Including/excluding outliers</a><span>Creates a STRUCTURE file that either includes only outliers, or removes them from a file of all SNPs to give a neutral SNP dataset</span></li></ul></section>
 <section><h2>Population structure</h2><ul><li><a href="STRUCTURE.html">STRUCTURE</a><span>Using multi-locus genotype data to investigate population structure</span></li></ul></section>
 <section><h2>Migration rates</h2><ul><li><a href="BayesAss.html">BayesAss</a><span>Contemporary gene flow between populations; works with SNPs and microsats</span></li></ul></section>
 <section><h2>Geographic distances</h2><ul><li><a href="marineDistance.html">marineDistance</a><span>Shortest along-coast distances between pairs of sample sites</span></li><li><a href="CoastlinePlotter.html">CoastlinePlotter</a><span>A user-friendly (Windows) alternative to marineDistance, written by Sven-Erick Weiss</span></li><li><a href="RiverPlotter.html">RiverPlotter</a></li></ul></section>
 <section><h2>Metabarcoding</h2><ul><li><a href="QIIME2.html">QIIME2</a><span>Using QIIME2 as a pipeline for metabarcoding identification and analysis</span></li></ul></section>
 <p id="none" hidden>No guides match that search.</p>
+<div class="latest"><h2><a href="Latest%20Lab%20Manuscripts.html">Latest Lab Manuscripts</a></h2>
+<div class="papers" id="papers"></div></div>
 </main>
 </div>
 <div class="footer-banner"><div class="wrap">
@@ -92,6 +101,14 @@ q.oninput=()=>{const v=q.value.toLowerCase().trim();let n=0;
 document.querySelectorAll('section').forEach(s=>{const h=s.querySelector('h2').textContent.toLowerCase().includes(v);let c=0;
 s.querySelectorAll('li').forEach(l=>{l.hidden=!(h||l.textContent.toLowerCase().includes(v));if(!l.hidden)c++});s.hidden=!c;n+=c});
 none.hidden=n>0};
+</script>
+<script>
+const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
+function links(m){const d=el('div','','links');if(m.doi){const a=el('a','Publisher (DOI)');a.href='https://doi.org/'+encodeURI(m.doi);a.target='_blank';a.rel='noopener';d.append(a)}
+const b=el('a','Download PDF');b.href='manuscripts/'+encodeURIComponent(m.file);b.download=m.file;d.append(b);return d}
+const load=()=>fetch('manuscripts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
+load().catch(()=>[]).then(L=>{for(let i=0;i<4;i++){const m=L[i];if(!m){papers.append(el('div','More manuscripts coming soon','paper empty'));continue}
+const c=el('article','','paper');c.append(el('h3',m.title),el('p',[m.short,m.year].filter(Boolean).join(', ')),el('p',m.journal),links(m));papers.append(c)}});
 </script>
 </body>
 </html>
