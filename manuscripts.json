@@ -1,13 +1,24 @@
 [
  {
-  "file": "Conservation_Biology_-_2026_-_Monteiro_-_Endangered_seahorse_genomic_data_recount_a_past_of_enforced_isolation_and_guide__1_.pdf",
-  "doi": "10.1111/cobi.70389",
+  "file": "Conservation Biology - 2026 - Monteiro - Endangered seahorse genomic data recount a past of enforced isolation and guide (1).pdf",
   "title": "Endangered seahorse genomic data recount a past of enforced isolation and guide future conservation efforts",
-  "authors": "Monteiro, N., Pérez-Pardal, L., Beja-Pereira, A., Teske, P. R., & Claassens, L.",
+  "doi": "10.1111/cobi.70389",
+  "authors": "Monteiro, N., Pérez‐Pardal, L., Beja‐Pereira, A., Teske, P. R., & Claassens, L.",
   "short": "Monteiro et al.",
   "year": "2026",
-  "date": "2026",
+  "date": "2026-09-23",
   "journal": "Conservation Biology",
   "details": "e70389"
+ },
+ {
+  "file": "1-s2.0-S0272771425001623-main.pdf",
+  "title": "Eukaryote biodiversity in supratidal microbialite pools: A foundational environmental DNA assessment",
+  "doi": "10.1016/j.ecss.2025.109284",
+  "authors": "Emami-Khoyi, A., Schnelle, C. M., Clark, D. R., Laakmann, S., Teske, P. R., & Rishworth, G. M.",
+  "short": "Emami-Khoyi et al.",
+  "year": "2025",
+  "date": "2025-07",
+  "journal": "Estuarine, Coastal and Shelf Science",
+  "details": "319, 109284"
  }
 ]
