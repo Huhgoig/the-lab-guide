@@ -104,8 +104,7 @@ none.hidden=n>0};
 </script>
 <script>
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
-function links(m){const d=el('div','','links');if(m.doi){const a=el('a','Publisher (DOI)');a.href='https://doi.org/'+encodeURI(m.doi);a.target='_blank';a.rel='noopener';d.append(a)}
-const b=el('a','Download PDF');b.href='manuscripts/'+encodeURIComponent(m.file);b.download=m.file;d.append(b);return d}
+function links(m){const d=el('div','','links');if(m.doi){const a=el('a','Publisher (DOI)');a.href='https://doi.org/'+encodeURI(m.doi);a.target='_blank';a.rel='noopener';d.append(a)}return d}
 const load=()=>fetch('manuscripts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw 0;return r.json()});
 load().catch(()=>[]).then(L=>{for(let i=0;i<4;i++){const m=L[i];if(!m){papers.append(el('div','More manuscripts coming soon','paper empty'));continue}
 const c=el('article','','paper');c.append(el('h3',m.title),el('p',[m.short,m.year].filter(Boolean).join(', ')),el('p',m.journal),links(m));papers.append(c)}});
