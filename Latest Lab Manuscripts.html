@@ -64,7 +64,8 @@ li a{display:inline-block;padding:2px 0}
 </div>
 <h1>Latest Lab Manuscripts</h1>
 <p><a href="index.html" class="back-home-link"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M6.906.664a1.749 1.749 0 0 1 2.187 0l5.25 4.2c.415.332.657.835.657 1.367v7.019A1.75 1.75 0 0 1 13.25 15h-3.5a.75.75 0 0 1-.75-.75V9H7v5.25a.75.75 0 0 1-.75.75h-3.5A1.75 1.75 0 0 1 1 13.25V6.23c0-.531.242-1.034.657-1.366l5.25-4.2Zm1.25 1.171a.25.25 0 0 0-.312 0l-5.25 4.2a.25.25 0 0 0-.094.196v7.019c0 .138.112.25.25.25H5.5V8.25a.75.75 0 0 1 .75-.75h3.5a.75.75 0 0 1 .75.75v5.25h2.75a.25.25 0 0 0 .25-.25V6.23a.25.25 0 0 0-.094-.195Z"/></svg>Back to home</a></p>
-<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input id="q" type="search" placeholder="Search by title, author, journal or year" aria-label="Search by title, author, journal or year"></div></header>
+<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input id="q" type="search" placeholder="Search by title, author, journal or year" aria-label="Search by title, author, journal or year"></div>
+<p id="count" role="status"></p></header>
 </div></div>
 <div class="wrap">
 <main>
@@ -94,11 +95,31 @@ const load=()=>fetch('manuscripts.json',{cache:'no-store'}).then(r=>{if(!r.ok)th
 let items=[];
 function filter(){const words=q.value.toLowerCase().split(/\s+/).filter(Boolean);let n=0;
 items.forEach(([e,t])=>{e.hidden=!words.every(w=>t.includes(w));if(!e.hidden)n++});
+count.textContent=q.value.trim()?`${n} ${n===1?'manuscript matches':'manuscripts match'}`:'Press / to search, Esc to clear';
 none.textContent=n?'':items.length?'No manuscripts match that search.':'No manuscripts listed yet.'}
 load().then(L=>{items=L.map(m=>{const c=el('article','','paper');const ref=`${m.authors||''} ${m.year?'('+m.year+'). ':''}${m.title.replace(/\.$/,'')}. `;
 const p=el('p',ref);if(m.journal)p.append(el('i',m.journal),(m.details?', '+m.details:'')+'.');c.append(p,links(m));refs.append(c);
 return[c,[m.authors,m.year,m.title,m.journal,m.doi].join(' ').toLowerCase()]});filter()}).catch(()=>none.textContent='The manuscript list could not be loaded.');
 q.oninput=filter;
+</script>
+<style>
+#count{margin:8px 0 0;min-height:1.4em;font-size:.9rem;text-align:center}
+.to-top{position:fixed;z-index:25;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:10px 14px;font:inherit;font-weight:600;color:#000;background:#e75b21;border:0;border-radius:24px;cursor:pointer}
+.to-top[hidden]{display:none}
+.notice,.new-here{background:#101012;border-radius:12px;padding:18px 24px;margin:16px 0}
+.notice{border-left:4px solid #e75b21}.notice h2,.new-here h2{margin:0 0 6px}.notice p,.new-here p{margin:4px 0}
+.new-here[hidden]{display:none}
+.new-here ol{margin:8px 0 0;padding-left:22px}.new-here li{padding:0 0 4px}.new-here li::before{display:none}
+.soon{font-style:normal;font-size:.75rem;color:#fff;border:1px solid #e75b21;border-radius:12px;padding:2px 9px;margin-left:8px;white-space:nowrap}
+.side a[aria-current]{background:#1b1b1e;color:#fff;box-shadow:inset 3px 0 0 #e75b21}
+</style><button class="to-top" type="button" hidden>&uarr; Back to top</button>
+<script>
+(()=>{const q=document.getElementById('q'),top=document.querySelector('.to-top');
+addEventListener('scroll',()=>top.hidden=scrollY<400,{passive:true});
+top.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+addEventListener('keydown',e=>{
+if(e.key==='/'&&document.activeElement!==q&&!e.ctrlKey&&!e.metaKey){e.preventDefault();q.focus();q.select()}
+else if(e.key==='Escape'&&document.activeElement===q){e.stopImmediatePropagation();q.value='';q.dispatchEvent(new Event('input'));q.blur()}},true)})();
 </script>
 </body>
 </html>
