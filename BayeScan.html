@@ -682,7 +682,8 @@ header {
         </div>
     </header>
     <main class="container">
-<div class="hero-banner"><p>Detection of outlier loci based on allele frequency differences (i.e. loci that have unusually high values of Fst).</p></div>
+<div class="card callout-warning"><h3 class="card-title">CHPC commands currently unavailable</h3><p>Lengau was shut down on 1 December 2026. The new system is targeted for March 2027. Paths, modules and job commands below refer to Lengau and will need checking on the new system.</p></div>
+<div class="hero-banner"><p>Detection of outlier loci based on allele frequency differences (i.e. loci that have unusually high or low values of Fst). Positive alpha suggests diversifying selection; negative alpha suggests balancing or purifying selection.</p></div>
 
 <div id="overview" class="tab-content active">
   <div class="card">
@@ -768,6 +769,7 @@ header {
     <details class="collapsible">
       <summary>Jeffreys' scale of evidence for Bayes factors (from manual)</summary>
       <div class="details-content">
+        <p>The probabilities in the first column assume prior odds of 1. With the default prior odds of 10, the same Bayes factor gives a lower posterior probability.</p>
         <table class="snippet-table">
           <thead>
             <tr>
@@ -800,7 +802,7 @@ header {
           <p>Start a screen session so the run continues if you disconnect:</p>
           <div class="code-block" id="c1"><button class="copy-btn" onclick="copyCode('c1')">Copy</button>screen -S bayescan</div>
           <p style="margin-top:0.75rem">Request an interactive job:</p>
-          <div class="code-block" id="c2"><button class="copy-btn" onclick="copyCode('c2')">Copy</button>qsub -I -l select=1:ncpus=24:mpiprocs=24 -q smp -P CBBI0979 -l walltime=24:00:00</div>
+          <div class="code-block" id="c2"><button class="copy-btn" onclick="copyCode('c2')">Copy</button>qsub -I -l select=1:ncpus=24:mpiprocs=24 -q smp -P PROJECT_CODE -l walltime=24:00:00</div>
           <p style="margin-top:0.75rem">Go into the folder where your files are, e.g.:</p>
           <div class="code-block" id="c3"><button class="copy-btn" onclick="copyCode('c3')">Copy</button>cd lustre/Bayescan/AaLD08</div>
         </div>
@@ -810,8 +812,8 @@ header {
         <div class="step-number">2</div>
         <div class="step-content">
           <h4>Run BayeScan</h4>
-          <p>In this case, the command line has only 3 elements: program name, <code class="code-inline">-snp</code>, and infile name (include the path if it is not in the folder you are in). In most cases it is probably fine to use default settings, e.g. if the tracefile (<code class="code-inline">.sel</code>) includes only Fst as parameter, that is the one we are interested in (no need for <code class="code-inline">-all_trace</code>).</p>
-          <div class="code-block" id="c4"><button class="copy-btn" onclick="copyCode('c4')">Copy</button>/apps/chpc/bio/BayeScan/2.1/bin/BayeScan2.1_linux64bits -snp AaLD08bayescan.txt</div>
+          <p>In this case, the command line has only 2 elements: program name and infile name. Do not add <code class="code-inline">-snp</code> for allele-count files; it is only for a matrix of individual genotypes coded 0, 1 and 2 (include the path if it is not in the folder you are in). In most cases it is probably fine to use default settings, e.g. if the tracefile (<code class="code-inline">.sel</code>) includes only Fst as parameter, that is the one we are interested in (no need for <code class="code-inline">-all_trace</code>).</p>
+          <div class="code-block" id="c4"><button class="copy-btn" onclick="copyCode('c4')">Copy</button>/apps/chpc/bio/BayeScan/2.1/bin/BayeScan2.1_linux64bits AaLD08bayescan.txt</div>
         </div>
       </div>
 
@@ -835,8 +837,8 @@ source("plot_bayescan.R")</div>
         <div class="step-content">
           <h4>Identify and export outlier loci</h4>
           <p><strong>FDR</strong> (false discovery rate) is another important parameter &mdash; consider trying a couple of different options to see how many outliers they produce.</p>
-          <div class="code-block" id="c7"><button class="copy-btn" onclick="copyCode('c7')">Copy</button>results&lt;-plot_bayescan("AaLD08bayescan_fst.txt",0,FDR=0.05)</div>
-          <p style="margin-top:0.5rem">This example lists the outliers having a q-value lower than 5%, so this corresponds sort of to a P-value of 0.05; the lower this is set, the fewer outliers are found (so it becomes more stringent). In our example, it finds only one outlier (315) with <code class="code-inline">FDR=0.05</code>, and none with <code class="code-inline">FDR=0.01</code>; it is probably best not to go above 0.05.</p>
+          <div class="code-block" id="c7"><button class="copy-btn" onclick="copyCode('c7')">Copy</button>results&lt;-plot_bayescan("AaLD08bayescan_fst.txt", FDR=0.05)</div>
+          <p style="margin-top:0.5rem">This example lists the outliers having a q-value lower than 5%. A q-value relates to the false discovery rate: at this threshold, about 5% of the reported outliers are expected to be false positives. It is not the same as a P-value of 0.05. The lower this is set, the fewer outliers are found (so it becomes more stringent). An earlier run of this example, using <code class="code-inline">-snp</code>, found only one outlier (315) with <code class="code-inline">FDR=0.05</code>, and none with <code class="code-inline">FDR=0.01</code>: rerun without <code class="code-inline">-snp</code> to confirm; it is probably best not to go above 0.05.</p>
           <p style="margin-top:0.75rem">Check how many outliers you have with the present settings:</p>
           <div class="code-block" id="c8"><button class="copy-btn" onclick="copyCode('c8')">Copy</button>results$nb_outliers</div>
           <p style="margin-top:0.75rem">Next, list their numbers and create a CSV output that you can open in Excel to use in the <code class="code-inline">removeOutliers</code> or <code class="code-inline">keepOutliers</code> scripts:</p>
@@ -855,7 +857,8 @@ write.csv(results$outliers, file="outliers.csv")</div>
           <h4>Check MCMC convergence trends</h4>
           <p>Before accepting the outlier results, have a look at some of the trends in parameters as a way to check that the program was run long enough (consider using RStudio if the PDF files CHPC produces cannot be opened). It should be fine if there is a single peak there, i.e. all values cluster around a central point.</p>
           <p style="margin-top:0.75rem"><strong>Optional:</strong> if you want 95% confidence (HPDI) intervals reported as numbers (not as part of the figure), install the <code class="code-inline">boa</code> package. If not, leave out the <code class="code-inline">boa.hpd</code> commands below:</p>
-          <div class="code-block" id="c10"><button class="copy-btn" onclick="copyCode('c10')">Copy</button>install.packages("boa")</div>
+          <div class="code-block" id="c10"><button class="copy-btn" onclick="copyCode('c10')">Copy</button>install.packages("boa")
+library(boa)</div>
           <p style="margin-top:0.75rem">Plot the posterior distribution for <code class="code-inline">logL</code>:</p>
           <div class="code-block" id="c11"><button class="copy-btn" onclick="copyCode('c11')">Copy</button>mydata=read.table("AaLD08bayescan.sel",colClasses="numeric")
 parameter="logL"
@@ -881,7 +884,7 @@ boa.hpd(mydata[[parameter]],0.05)</div>
       <div class="resource-card">
         <div>
           <h3>AaLD08bayescan.txt</h3>
-          <p>Example BayeScan SNP input dataset containing <strong>815 loci</strong> across <strong>12 populations</strong>. At <code class="code-inline">FDR=0.05</code>, it identifies 1 outlier locus (315); at <code class="code-inline">FDR=0.01</code>, it identifies none.</p>
+          <p>Example BayeScan SNP input dataset containing <strong>815 loci</strong> across <strong>12 populations</strong>. Previously reported results used <code class="code-inline">-snp</code> and need to be rerun without it.</p>
         </div>
         <a href="bayescan-resources/AaLD08bayescan.txt" download class="btn-link">Download TXT &darr;</a>
       </div>
@@ -900,11 +903,11 @@ boa.hpd(mydata[[parameter]],0.05)</div>
     <p>Place <code class="code-inline">AaLD08bayescan.txt</code> in <code class="code-inline">lustre/Bayescan/AaLD08</code> on CHPC and run the commands below. Once finished, make sure <code class="code-inline">plot_bayescan.R</code> is in the same folder as <code class="code-inline">AaLD08bayescan_fst.txt</code> and <code class="code-inline">AaLD08bayescan.sel</code>.</p>
     <div class="code-block" id="c13"><button class="copy-btn" onclick="copyCode('c13')">Copy</button># 1. Create a screen and request a job
 screen -S bayescan
-qsub -I -l select=1:ncpus=24:mpiprocs=24 -q smp -P CBBI0979 -l walltime=24:00:00
+qsub -I -l select=1:ncpus=24:mpiprocs=24 -q smp -P PROJECT_CODE -l walltime=24:00:00
 cd lustre/Bayescan/AaLD08
 
 # 2. Run BayeScan
-/apps/chpc/bio/BayeScan/2.1/bin/BayeScan2.1_linux64bits -snp AaLD08bayescan.txt
+/apps/chpc/bio/BayeScan/2.1/bin/BayeScan2.1_linux64bits AaLD08bayescan.txt
 
 # 3. Load R and run plot_bayescan.R
 module purge
@@ -913,13 +916,14 @@ module add R/4.2.0
 R
 
 source("plot_bayescan.R")
-results&lt;-plot_bayescan("AaLD08bayescan_fst.txt",0,FDR=0.05)
+results&lt;-plot_bayescan("AaLD08bayescan_fst.txt", FDR=0.05)
 results$nb_outliers
 results$outliers
 write.csv(results$outliers, file="outliers.csv")
 
 # 4. Check MCMC trends (boa is optional for 95% HPDI intervals)
 install.packages("boa")
+library(boa)
 mydata=read.table("AaLD08bayescan.sel",colClasses="numeric")
 parameter="logL"
 plot(density(mydata[[parameter]]),xlab=parameter,main=paste(parameter,"posterior distribution"))
@@ -928,7 +932,7 @@ boa.hpd(mydata[[parameter]],0.05)
 parameter="Fst1"
 plot(density(mydata[[parameter]]),xlab=parameter,main=paste(parameter,"posterior distribution"))
 boa.hpd(mydata[[parameter]],0.05)</div>
-    <p style="margin-top:0.75rem;color:var(--text-secondary);font-size:0.9rem"><strong>Note:</strong> In the manual, <code class="code-inline">plot_bayescan("yourprefix_fst.txt", FDR=0.05)</code> is called without the extra <code class="code-inline">0</code> argument. In the supplied <code class="code-inline">plot_bayescan.R</code> script, the second parameter is <code class="code-inline">FDR=0.05</code>, so if you run it directly, pass <code class="code-inline">plot_bayescan("AaLD08bayescan_fst.txt", FDR=0.05)</code> to avoid setting <code class="code-inline">FDR=0</code>.</p>
+    <p style="margin-top:0.75rem;color:var(--text-secondary);font-size:0.9rem"><strong>Note:</strong> <code class="code-inline">FDR</code> is passed by name. Check that this matches the arguments in your copy of <code class="code-inline">plot_bayescan.R</code>.</p>
   </div>
 </div>
 </main>
