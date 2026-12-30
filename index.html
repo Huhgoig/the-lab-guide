@@ -61,10 +61,20 @@ li a{display:inline-block;padding:2px 0}
 </div>
 <h1>Lab scripts and guides</h1>
 <p>Shared by researchers in our postgraduate lab.</p>
-<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input id="q" type="search" placeholder="Search guides and tools" aria-label="Search guides and tools"></div></header>
+<div class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg><input id="q" type="search" placeholder="Search guides and tools" aria-label="Search guides and tools"></div>
+<p id="count" role="status">Press / to search, Esc to clear</p></header>
 </div></div>
 <div class="wrap">
 <main>
+<!-- LAB NOTICE: edit the text below to post a new lab-wide update -->
+<div class="notice"><h2>Lab notice</h2>
+<p><strong>UJ is on holiday.</strong> The University re-opens in 2027 on <strong>Tuesday 5 January</strong> for professional support staff and <strong>Monday 11 January</strong> for academic staff.</p>
+<p>The first semester starts on 8 February.</p></div>
+<div class="new-here" id="new-here"><h2>New here?</h2><p>Start with these, in order:</p><ol>
+<li><a href="Using%20GitHub.html">Using GitHub</a></li>
+<li><a href="UNIX%20command%20line%20scripting.html">UNIX command line scripting</a></li>
+<li><a href="SSH%20keys.html">SSH keys</a></li>
+<li><a href="Data%20management.html">Data management</a></li></ol></div>
 <!-- Each guide file is named after its link text; %20 stands for a space -->
 <section><h2>Introductory pages</h2><ul><li><a href="Using%20GitHub.html">Using GitHub</a><span>A brief guide to using GitHub as an effective tool</span></li><li><a href="UNIX%20command%20line%20scripting.html">UNIX command line scripting</a><span>The basics of interacting with a command line interface</span></li><li><a href="SSH%20keys.html">SSH keys</a><span>The creation and configuration of secure shell keys</span></li><li><a href="SPSS.html">SPSS</a><span>Implementing statistical analysis in SPSS</span></li><li><a href="Using%20a%20shell.html">Using a shell</a><span>A quick guide to set up shell commands</span></li><li><a href="CHPC%20job%20scripts.html">CHPC job scripts</a><span>Requesting resources, submitting jobs and reading error logs</span></li><li><a href="Conda.html">Conda</a><span>Installing software and recording versions</span></li><li><a href="Data%20management.html">Data management</a><span>File naming, metadata and backups</span></li></ul></section>
 <section><h2>Lab work resources</h2><ul><li><a href="PCRs.html">PCRs</a><span>Instructions for running PCRs, with conversion tables for master mix creation</span></li><li><a href="DNA%20extraction%20and%20quality%20checks.html">DNA extraction and quality checks</a><span>Extraction, gels, NanoDrop and Qubit</span></li><li><a href="Sanger%20sequencing%20preparation.html">Sanger sequencing preparation</a><span>Cleaning PCR products and submitting samples</span></li></ul></section>
@@ -74,8 +84,8 @@ li a{display:inline-block;padding:2px 0}
 <section><h2>Identifying outlier loci</h2><ul><li><a href="gINLAnd.html">gINLAnd</a><span>Detects SNPs under environmental selection while accounting for geographic distance (single environmental variables only)</span></li><li><a href="RDA.html">RDA</a><span>Detects loci under environmental selection (multiple variables)</span></li><li><a href="BayeScan.html">BayeScan</a><span>Detects outlier SNPs based on Fst</span></li><li><a href="Including-excluding%20outliers.html">Including/excluding outliers</a><span>Creates a STRUCTURE file that either includes only outliers, or removes them from a file of all SNPs to give a neutral SNP dataset</span></li></ul></section>
 <section><h2>Population structure</h2><ul><li><a href="STRUCTURE.html">STRUCTURE</a><span>Using multi-locus genotype data to investigate population structure</span></li><li><a href="ADMIXTURE%20and%20PCA.html">ADMIXTURE and PCA</a><span>Ancestry estimates and clustering</span></li></ul></section>
 <section><h2>Migration rates</h2><ul><li><a href="BayesAss.html">BayesAss</a><span>Contemporary gene flow between populations; works with SNPs and microsats</span></li></ul></section>
-<section><h2>Geographic distances</h2><ul><li><a href="marineDistance.html">marineDistance</a><span>Shortest along-coast distances between pairs of sample sites</span></li><li><a href="CoastlinePlotter.html">CoastlinePlotter</a><span>A user-friendly (Windows) alternative to marineDistance, written by Sven-Erick Weiss</span></li><li><a href="RiverPlotter.html">RiverPlotter</a></li></ul></section>
-<section><h2>Metabarcoding</h2><ul><li><a href="QIIME2.html">QIIME2</a><span>Using QIIME2 as a pipeline for metabarcoding identification and analysis</span></li><li><a href="DADA2%20and%20Cutadapt.html">DADA2 and Cutadapt</a><span>Primer removal and sequence variants</span></li></ul></section>
+<section><h2>Geographic distances</h2><ul><li><b>marineDistance</b><em class="soon">Coming soon</em><span>Shortest along-coast distances between pairs of sample sites</span></li><li><b>CoastlinePlotter</b><em class="soon">Coming soon</em><span>A user-friendly (Windows) alternative to marineDistance, written by Sven-Erick Weiss</span></li><li><b>RiverPlotter</b><em class="soon">Coming soon</em></li></ul></section>
+<section><h2>Metabarcoding</h2><ul><li><b>QIIME2</b><em class="soon">Coming soon</em><span>Using QIIME2 as a pipeline for metabarcoding identification and analysis</span></li><li><a href="DADA2%20and%20Cutadapt.html">DADA2 and Cutadapt</a><span>Primer removal and sequence variants</span></li></ul></section>
 <section><h2>Sequence analysis</h2><ul><li><a href="Sequence%20editing%20and%20alignment.html">Sequence editing and alignment</a><span>Geneious or MEGA, MAFFT and BLAST</span></li><li><a href="Phylogenetics.html">Phylogenetics</a><span>Trees with IQ-TREE and divergence dating with BEAST 2</span></li><li><a href="Haplotype%20analysis.html">Haplotype analysis</a><span>DnaSP, PopART and Arlequin</span></li></ul></section>
 <section><h2>Variant data</h2><ul><li><a href="Variant%20processing.html">Variant processing</a><span>Mapping reads and calling variants with BWA, SAMtools and BCFtools</span></li><li><a href="SNP%20filtering.html">SNP filtering</a><span>Cleaning and converting datasets with VCFtools and PLINK</span></li><li><a href="ANGSD.html">ANGSD</a><span>Genotype likelihoods for low-coverage data</span></li></ul></section>
 <section><h2>Demographic history</h2><ul><li><a href="Demographic%20history.html">Demographic history</a><span>NeEstimator, Stairway Plot 2 and moments</span></li></ul></section>
@@ -96,14 +106,16 @@ li a{display:inline-block;padding:2px 0}
 <p>Email: <a href="mailto:molzoo@UJ.ac.za">molzoo@UJ.ac.za</a><br>Lab Email: <a href="mailto:info@molzoolab.co.za">info@molzoolab.co.za</a></p>
 </div>
 </div>
+<p><a href="mailto:mattgadair@gmail.com?subject=Lab%20website%20problem&amp;body=Page%3A%0AWhat%20went%20wrong%3A%0A">Report a problem</a></p>
 <p class="footer-note">For lab members only. Please don’t share these pages outside the lab.</p>
 </footer>
 </div></div>
 <script>
 q.oninput=()=>{const v=q.value.toLowerCase().trim();let n=0;
-document.querySelectorAll('section').forEach(s=>{const h=s.querySelector('h2').textContent.toLowerCase().includes(v);let c=0;
+document.querySelectorAll('main section').forEach(s=>{const h=s.querySelector('h2').textContent.toLowerCase().includes(v);let c=0;
 s.querySelectorAll('li').forEach(l=>{l.hidden=!(h||l.textContent.toLowerCase().includes(v));if(!l.hidden)c++});s.hidden=!c;n+=c});
-none.hidden=n>0};
+none.hidden=n>0;document.getElementById('new-here').hidden=!!v;
+count.textContent=v?`${n} ${n===1?'guide matches':'guides match'}`:'Press / to search, Esc to clear'};
 </script>
 <script>
 const el=(t,x,c)=>{const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e};
@@ -136,6 +148,32 @@ side.append(a)});
 btn.onclick=()=>set(!document.body.classList.contains('nav-open'));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 set(wide.matches)})();
+</script>
+<style>
+#count{margin:8px 0 0;min-height:1.4em;font-size:.9rem;text-align:center}
+.to-top{position:fixed;z-index:25;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:10px 14px;font:inherit;font-weight:600;color:#000;background:#e75b21;border:0;border-radius:24px;cursor:pointer}
+.to-top[hidden]{display:none}
+.notice,.new-here{background:#101012;border-radius:12px;padding:18px 24px;margin:16px 0}
+.notice{border-left:4px solid #e75b21}.notice h2,.new-here h2{margin:0 0 6px}.notice p,.new-here p{margin:4px 0}
+.new-here[hidden]{display:none}
+.new-here ol{margin:8px 0 0;padding-left:22px}.new-here li{padding:0 0 4px}.new-here li::before{display:none}
+.soon{font-style:normal;font-size:.75rem;color:#fff;border:1px solid #e75b21;border-radius:12px;padding:2px 9px;margin-left:8px;white-space:nowrap}
+.side a[aria-current]{background:#1b1b1e;color:#fff;box-shadow:inset 3px 0 0 #e75b21}
+</style><button class="to-top" type="button" hidden>&uarr; Back to top</button>
+<script>
+(()=>{const q=document.getElementById('q'),top=document.querySelector('.to-top');
+addEventListener('scroll',()=>top.hidden=scrollY<400,{passive:true});
+top.onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+addEventListener('keydown',e=>{
+if(e.key==='/'&&document.activeElement!==q&&!e.ctrlKey&&!e.metaKey){e.preventDefault();q.focus();q.select()}
+else if(e.key==='Escape'&&document.activeElement===q){e.stopImmediatePropagation();q.value='';q.dispatchEvent(new Event('input'));q.blur()}},true)})();
+</script>
+<script>
+(()=>{const links=[...document.querySelectorAll('#side a')];
+const mark=()=>{const vis=links.filter(a=>!document.querySelector(a.hash).hidden);let cur=vis.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<=140).pop();
+if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=vis[vis.length-1];
+links.forEach(a=>a===cur?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});addEventListener('resize',mark);q.addEventListener('input',mark);mark()})();
 </script>
 </body>
 </html>
