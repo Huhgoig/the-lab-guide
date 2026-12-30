@@ -669,6 +669,10 @@ header {
 }
 
 .guide-img{display:block;max-width:100%;height:auto;margin:0.85rem 0;border-radius:var(--radius-sm);border:1px solid var(--border-color);background:#fff}
+.resource-card,.resource-card>div{min-width:0}
+.resource-card h3,.resource-card p,.card li,.btn-link{overflow-wrap:anywhere}
+.btn-link{white-space:normal}
+.resource-grid{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
 </style>
 </head>
 <body data-theme="dark">
@@ -685,6 +689,7 @@ header {
     </header>
 
     <main class="container">
+<div class="card callout-warning"><h3 class="card-title">CHPC commands currently unavailable</h3><p>Lengau was shut down on 1 December 2026. The new system is targeted for March 2027. Paths, modules and job commands below refer to Lengau and will need checking on the new system.</p></div>
 <div class="hero-banner">
     <p>Assessing contemporary gene flow between populations using multi-locus SNP data (BA3-SNPS).</p>
 </div>
@@ -700,7 +705,7 @@ header {
       <li style="margin-bottom:0.35rem">Run 3&ndash;4 reps with different starting seed <code class="code-inline">-s</code></li>
       <li style="margin-bottom:0.35rem">Explore trace output &ldquo;&hellip;trace.txt&rdquo; (created with <code class="code-inline">-t</code> in the command line) with <em>Tracer</em>, or <em>calculatedeviance.R</em> (see the Worked Example tab)</li>
       <li style="margin-bottom:0.35rem">Among-population migration is reported as e.g. &ldquo;<code class="code-inline">m[1][0]: 0.04(0.02)</code>&rdquo;, this means migrants <strong>into 1 from 0</strong> (not from 1 to 0)!!</li>
-      <li style="margin-bottom:0.35rem">Self-recruitment is indicated as e.g. &ldquo;<code class="code-inline">m[0][0]</code>&rdquo;; recruitment into a population (e.g. population 0) is indicated as proportions, so it sums up to 1. I suppose with a mutation rate and an estimate of effective population size (Ne), this can be used to calculate the actual number of individuals (but I haven&rsquo;t explored this further)</li>
+      <li style="margin-bottom:0.35rem">The proportion of non-migrants in a population is shown on the diagonal, e.g. &ldquo;<code class="code-inline">m[0][0]</code>&rdquo;. All values for one population (<code class="code-inline">m[0][0]</code>, <code class="code-inline">m[0][1]</code> and so on) sum to 1. Converting these proportions into numbers of migrants requires an estimate of population size.</li>
     </ul>
   </div>
 
@@ -735,7 +740,7 @@ header {
     <h3 class="card-title">Where to next</h3>
     <div class="resource-grid">
       <div class="resource-card">
-        <div><h3>Input Files</h3><p>Identify suitable SNPs (Fst &gt; 0.05) and convert your STRUCTURE file to IMMANC(BayesAss) format.</p></div>
+        <div><h3>Input Files</h3><p>Prepare neutral, unlinked SNPs and convert your STRUCTURE file to IMMANC(BayesAss) format.</p></div>
         <a href="javascript:void(0)" onclick="switchTab('inputs')" class="btn-link">Prepare inputs &rarr;</a>
       </div>
       <div class="resource-card">
@@ -753,49 +758,21 @@ header {
 <!-- TAB 2: INPUT FILES -->
 <div id="inputs" class="tab-content">
   <div class="card">
-    <h3 class="card-title">Identify suitable SNPs for BA3-SNPS</h3>
-    <p>Faubet et al. (2007) suggested that an Fst &gt; 0.05 between populations is required to distinguish migrants from locals (the paper is included in the Overview tab). For relatively small SNP outlier datasets, this can be done in <em>GenAlEx</em>. Using <em>PGDSpider</em>, convert the SNP dataset (e.g. in <code class="code-inline">.str</code> format) into <em>GenePop</em> format. To use <em>GenAlEx</em>, open an empty excel spreadsheet, then click on the macro (<code class="code-inline">GenAlEx 6.51b2.xlam</code>) so it inserts itself. Then import the <em>GenePop</em> file into GenAlEx using <strong>ImportExport &gt; Import &gt; GenePop</strong>.</p>
-    <p style="margin-top:0.75rem">To calculate, have your regular SNP data spreadsheet open (not the genetic distance spreadsheet GD that you may have created for other analyses), and select <strong>Frequency-Based &gt; G-statistics</strong>. It shows you a page with information about your data, click <strong>OK</strong>. Select only &lsquo;Full Analysis&rsquo;, leave the permutations at 999. It will temporarily freeze while it is doing the calculations.</p>
-    <p style="margin-top:0.75rem">The output contains a table of statistics, including Fst. Copy both the Locus column and the Fst column into a separate worksheet:</p>
-    <div class="code-block" id="c1"><button class="copy-btn" onclick="copyCode('c1')">Copy</button>Locus Fst
-SNP_39 0.038
-SNP_96 0.029
-SNP_109 0.021
-SNP_121 0.007
-SNP_137 0.020
-SNP_154 0.029
-SNP_178 0.029
-SNP_237 0.069</div>
-    <p style="margin-top:0.75rem">Next to the first data row above, type</p>
-    <div class="code-block" id="c2"><button class="copy-btn" onclick="copyCode('c2')">Copy</button>=IF(B2&gt;0.05,A2,"")</div>
-    <p style="margin-top:0.5rem">and drag this cell down to the last SNP to create a third column. Only the names of SNPs that have an Fst &gt; 0.05 will now appear in this column.</p>
-    <div class="code-block" id="c3"><button class="copy-btn" onclick="copyCode('c3')">Copy</button>Locus Fst
-SNP_39 0.038
-SNP_96 0.029
-SNP_109 0.021
-SNP_121 0.007
-SNP_137 0.020
-SNP_154 0.029
-SNP_178 0.029
-SNP_237 0.069 SNP_237</div>
-    <p style="margin-top:0.75rem">The actual example dataset is much larger than what is shown here. Copy the entire third row, and paste it into a 4th column as &lsquo;values&rsquo;. Then sort them from lowest to highest using <strong>Data &gt; Sort A to Z</strong>:</p>
-    <div class="code-block" id="c4"><button class="copy-btn" onclick="copyCode('c4')">Copy</button>SNP_237
-SNP_1204
-SNP_2669
-SNP_3474
-SNP_4128
-SNP_4226
-SNP_5284
-SNP_5422
-SNP_5837
-SNP_5850</div>
-    <p style="margin-top:0.5rem">These SNP names can then be used in include-exclude outliers to create a dataset of outlier loci for <em>Bayesass</em> analysis.</p>
+    <h3 class="card-title">Prepare SNPs for BA3-SNPS</h3>
+    <p>Use neutral SNPs that are not closely linked. <strong>Do not select loci because they have a high Fst.</strong> This biases the data towards differentiation and can include loci under selection.</p>
+    <ul style="padding-left:1.25rem">
+      <li>Filter for data quality and missing data, and record the thresholds.</li>
+      <li>Remove outlier loci that may be under selection (see the include-exclude outliers scripts).</li>
+      <li>Keep one SNP per RAD locus, or prune linked SNPs.</li>
+      <li>Remove any locus with no data in all individuals, as BA3-SNPS will crash.</li>
+    </ul>
+    <p style="margin-top:0.75rem">Faubet et al. (2007) found that estimates can be fairly accurate when overall differentiation between populations is F<sub>ST</sub> &ge; 0.05 and the model&rsquo;s assumptions hold. This is not a filter for individual SNPs. If assumptions are violated, they required much stronger differentiation and very low migration.</p>
   </div>
 
   <div class="card">
     <h3 class="card-title">Create the Bayesass infile</h3>
     <p>Use <code class="code-inline">PGDSpider.exe</code> to convert a <em>STRUCTURE</em> (<code class="code-inline">.str</code>) file into <em>IMMANC(Bayesass)</em> format. Quite a bit of information is required about the structure file; have a look at <em>gINLAnd</em>, where a similar process is described.</p>
-    <p style="margin-top:0.75rem">After conversion, some entries have both Tabs and Spaces between them, which may cause problems later. Highlight and copy the first Tab, then Find/Replace all of them (replace the tab with nothing). The entries should now only have a single space between them.</p>
+    <p style="margin-top:0.75rem">After conversion, some entries have both Tabs and Spaces between them, which may cause problems later. Highlight and copy the first Tab, then Find/Replace all tabs with a space, and reduce any double spaces to one. Fields should be separated by a single space.</p>
     <p style="margin-top:0.75rem">Also make sure that in TextPad, this is saved in <strong>UNIX</strong> (not PC) format.</p>
     <p style="margin-top:0.75rem">Output files now have the same names as the infile (previously they always had the same name, which meant that multiple runs in the same folder would overwrite each others&rsquo; output files).</p>
   </div>
@@ -827,7 +804,7 @@ SNP_5850</div>
         <div class="step-number">2</div>
         <div class="step-content">
           <h4>Request a job</h4>
-          <div class="code-block" id="c7"><button class="copy-btn" onclick="copyCode('c7')">Copy</button>qsub -I -l select=1:ncpus=24:mpiprocs=24 -q smp -P CBBI0979 -l walltime=96:00:00</div>
+          <div class="code-block" id="c7"><button class="copy-btn" onclick="copyCode('c7')">Copy</button>qsub -I -l select=1:ncpus=24:mpiprocs=24 -q smp -P PROJECT_CODE -l walltime=96:00:00</div>
         </div>
       </div>
 
@@ -846,7 +823,7 @@ SNP_5850</div>
         <div class="step-number">4</div>
         <div class="step-content">
           <h4>Check available versions and load modules</h4>
-          <p>The latest version is <code class="code-inline">3.0.5.7</code> (but check if there&rsquo;s an even later one, and have it installed). To see which versions are available (it&rsquo;s a bit confusing because they have installed all sorts of different ones, sometimes called Bayesass and sometimes BA3, some upper case and some lower case, and some are linked):</p>
+          <p>BA3-SNPS is a modification of BayesAss 3.0.4, so a module labelled <code class="code-inline">3.0.5.7</code> may not be what it seems. Check the version printed when the program starts. To see which versions are available (it&rsquo;s a bit confusing because they have installed all sorts of different ones, sometimes called Bayesass and sometimes BA3, some upper case and some lower case, and some are linked):</p>
           <div class="code-block" id="c10"><button class="copy-btn" onclick="copyCode('c10')">Copy</button>module add chpc/BIOMODULES
 module avail BA3</div>
           <p style="margin-top:0.5rem">The following combination works:</p>
@@ -861,7 +838,7 @@ module add BA3/BA3-SNPS-autotune</div>
         <div class="step-content">
           <h4>Run autotune for mixing parameters</h4>
           <p>Before we run the actual program, the autotune option is used to obtain suitable mixing parameters for <code class="code-inline">-m</code>, <code class="code-inline">-a</code> and <code class="code-inline">-f</code>:</p>
-          <div class="code-block" id="c12"><button class="copy-btn" onclick="copyCode('c12')">Copy</button>BA3-SNPS-autotune.py -i Sasa4_BayesassOutliers.bayesass.txt -l 1000 -b 10000 -g 100000 -r 10</div>
+          <div class="code-block" id="c12"><button class="copy-btn" onclick="copyCode('c12')">Copy</button>BA3-SNPS-autotune.py -i Sasa4_BayesassOutliers.bayesass.txt -l NUMBER_OF_LOCI -b 10000 -g 100000 -r 10</div>
           <p style="margin-top:0.5rem">Once it&rsquo;s finished, look for the <code class="code-inline">finalParams</code> output file, it contains the mixing parameters, e.g.</p>
           <div class="code-block" id="c13"><button class="copy-btn" onclick="copyCode('c13')">Copy</button>M A F
 0.100 0.215 0.4375</div>
@@ -876,9 +853,9 @@ module add BA3/BA3-SNPS-autotune</div>
           <ul style="padding-left:1.25rem;margin:0.5rem 0;color:var(--text-secondary)">
             <li style="margin-bottom:0.25rem">invoke the program using <code class="code-inline">BA3-SNPS</code>, not <code class="code-inline">BA3SNP</code></li>
             <li style="margin-bottom:0.25rem">include <code class="code-inline">-F</code> before the infile name</li>
-            <li style="margin-bottom:0.25rem">include the number of loci using <code class="code-inline">-l</code> (a lower case L)</li>
+            <li style="margin-bottom:0.25rem">include the number of loci in your input file using <code class="code-inline">-l</code> (a lower case L); replace <code class="code-inline">NUMBER_OF_LOCI</code> here and in the autotune command</li>
           </ul>
-          <div class="code-block" id="c14"><button class="copy-btn" onclick="copyCode('c14')">Copy</button>BA3-SNPS -v -m 0.100 -a 0.215 -f 0.4375 -l 12 -t -s 100 -i 10000000 -b 1000000 -n 100 -F Sasa4_BayesassOutliers.bayesass.txt -o Sasa4_BayesassOutliers_Run1.txt</div>
+          <div class="code-block" id="c14"><button class="copy-btn" onclick="copyCode('c14')">Copy</button>BA3-SNPS -v -m 0.100 -a 0.215 -f 0.4375 -l NUMBER_OF_LOCI -t -s 100 -i 10000000 -b 1000000 -n 100 -F Sasa4_BayesassOutliers.bayesass.txt -o Sasa4_BayesassOutliers_Run1.txt</div>
         </div>
       </div>
 
