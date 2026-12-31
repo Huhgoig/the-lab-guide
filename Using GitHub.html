@@ -691,6 +691,7 @@ header {
                     <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 010-1.5h1.75v-2h-8a1 1 0 00-1 1v.672c.599.24 1 .825 1 1.503a1.75 1.75 0 11-3 0c0-.678.401-1.263 1-1.503V3.75A1.25 1.25 0 012 2.5zM4.5 1.5a1 1 0 00-1 1V11a2.5 2.5 0 011.5-.5h8V1.5H4.5z"/></svg>
                     Creating a Repository
                 </button>
+            <button class="tab-btn" onclick="switchTab('create-readme')" role="tab" id="tab-create-readme"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M14.85 3c.63 0 1.15.52 1.14 1.15v7.7c0 .63-.51 1.15-1.15 1.15H1.15C.52 13 0 12.48 0 11.84V4.15C0 3.52.52 3 1.15 3h13.7zM9 11V5H7L5.5 7 4 5H2v6h2V8l1.5 1.92L7 8v3h2zm2.99.5L14.5 8H13V5h-2v3H9.5l2.49 3.5z"/></svg>Creating a README</button>
             <button class="tab-btn" onclick="switchTab('everyday')" role="tab" id="tab-everyday">Everyday use</button>
 </nav>
         </div>
@@ -735,6 +736,13 @@ header {
                             <p>Learn the exact steps to create and configure your first GitHub repository.</p>
                         </div>
                         <a href="javascript:void(0)" onclick="switchTab('create-repo')" class="btn-link">Step-by-step Guide →</a>
+                    </div>
+                    <div class="resource-card">
+                        <div>
+                            <h3>Creating a README</h3>
+                            <p>Step-by-step guide to creating and formatting a README.md file on GitHub.</p>
+                        </div>
+                        <a href="javascript:void(0)" onclick="switchTab('create-readme')" class="btn-link">Read Guide →</a>
                     </div>
                 </div>
             </div>
@@ -908,7 +916,128 @@ git status
             </div>
         </div>
 
-    <div id="everyday" class="tab-content">
+    
+        <!-- TAB 4: CREATING A README -->
+        <div id="create-readme" class="tab-content">
+            <div class="card">
+                <h3 class="card-title">How to Create a README.md File</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1rem;">
+                    Follow this step-by-step guide to create a new repository and include formatted text in its <code class="code-inline">README.md</code> file.
+                    For background information on formatting a README, see GitHub's
+                    <a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax" target="_blank" rel="noopener"><strong>basic writing and formatting syntax guide</strong></a>.
+                </p>
+
+                <div class="steps-timeline">
+                    <!-- Step 1 -->
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Create a New Repository with a README</h4>
+                            <p>
+                                Click on the <span class="mock-ui-badge">+</span> towards the top right of GitHub, select <strong>New repository</strong>, give it a name, make it <strong>Private</strong>, and make sure to change <strong>Add a README file</strong> to <strong>ON</strong>.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Open the README Editor</h4>
+                            <p>
+                                To modify the README file, click on the pen icon just above it on the right:
+                            </p>
+                            <img src="https://github.com/pteske101/EGWC-software/assets/84446827/2b83d8dc-5549-4f61-b9c2-a3b62d8b6431" alt="Pen icon to edit README.md" style="display:block;max-width:100%;height:auto;margin-top:0.6rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Format Your README Text</h4>
+                            <p>Use Markdown syntax to structure and style your README content.</p>
+                            <details class="collapsible" open>
+                                <summary>Click here to see some useful formatting tools</summary>
+                                <div class="details-content">
+                                    <table class="snippet-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Tool</th>
+                                                <th>How to use it</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Titles</strong></td>
+                                                <td>Use <code class="code-inline">#</code>, <code class="code-inline">##</code>, <code class="code-inline">###</code> etc. for titles of various size. Leave a space between it and the first word, which will make it bold.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Bulleted list</strong></td>
+                                                <td>Use <code class="code-inline">*</code> followed by a space: it becomes a bulleted list.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Italics</strong></td>
+                                                <td>Italicise text by having <code class="code-inline">*</code> before and after it (no spaces in this case).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Grey boxes (commands)</strong></td>
+                                                <td>Create a grey box by having <code class="code-inline">```</code> in the row above and below the text that you want to have in the box. You can also have <code class="code-inline">`</code> before and after words in a line of text to include a grey box around just those words. The text in these boxes should be commands that can simply be copied and pasted in the CHPC interface (or copied into a TextPad file if it needs to be modified).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Quotes / comments</strong></td>
+                                                <td>Have <code class="code-inline">&gt;</code> in front of text to make it a <em>quote</em> (useful for comments, e.g. to explain something or to indicate that you are not sure about something and need to revisit it later).</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Links</strong></td>
+                                                <td>Paste in the link, highlight it and press <code class="code-inline">Ctrl+V</code>. Then delete whatever is not in square or round brackets.</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Inserting images</strong></td>
+                                                <td>Can simply be pasted directly into the editor.</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Save Your Changes</h4>
+                            <p>
+                                To save, click on the commit/save button shown below (also select this in the field that pops up; there is no need to provide details on what was changed):
+                            </p>
+                            <img src="https://github.com/pteske101/EGWC-software/assets/84446827/652c3153-8b1e-48e1-88d0-9b5362335325" alt="Save and commit changes button" style="display:block;max-width:100%;height:auto;margin-top:0.6rem;border-radius:var(--radius-sm);border:1px solid var(--border-color);">
+                        </div>
+                    </div>
+
+                    <!-- Step 5 -->
+                    <div class="step-item">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Upload Additional Files</h4>
+                            <p>
+                                Click on <strong>Add file</strong> | <strong>Upload files</strong> to add any additional files to the repository. This could include a PDF of a tutorial or the original paper, or an example of an R script.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Troubleshooting Tip Callout -->
+                <div class="callout-warning">
+                    <svg viewBox="0 0 16 16"><path fill-rule="evenodd" d="M8.22 1.754a.25.25 0 00-.44 0L1.698 13.132a.25.25 0 00.22.368h12.164a.25.25 0 00.22-.368L8.22 1.754zm-1.763-.707c.659-1.234 2.427-1.234 3.086 0l6.082 11.378A1.75 1.75 0 0114.082 15H1.918a1.75 1.75 0 01-1.543-2.575L6.457 1.047zM9 11a1 1 0 11-2 0 1 1 0 012 0zm-.25-5.25a.75.75 0 00-1.5 0v2.5a.75.75 0 001.5 0v-2.5z"></path></svg>
+                    <div>
+                        <strong>If your changes aren't showing:</strong> click on the pen icon again, enter a line using <code class="code-inline">Enter</code>, and delete it again.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<div id="everyday" class="tab-content">
 <div class="card"><h3 class="card-title">Edit, upload and recover files in the browser</h3><ul style="padding-left:1.25rem"><li style="margin-bottom:.4rem"><strong>Edit:</strong> open the file, click the pencil icon, make your change, then choose <strong>Commit changes</strong>.</li><li style="margin-bottom:.4rem"><strong>Rename or move:</strong> edit the file and change the name at the top. Typing <code class="code-inline">folder/</code> before the name moves it into a folder.</li><li style="margin-bottom:.4rem"><strong>Upload:</strong> choose <strong>Add file &gt; Upload files</strong>. The browser limit is 25 MB per file.</li><li style="margin-bottom:.4rem"><strong>Recover:</strong> open a file and choose <strong>History</strong> to see and copy earlier versions.</li></ul></div>
 <div class="card"><h3 class="card-title">Working from your computer</h3><p>Install Git (or GitHub Desktop if you prefer buttons), then copy the repository address from the green <strong>Code</strong> button.</p><div class="code-block">git clone REPOSITORY_URL
 cd REPOSITORY_NAME
@@ -934,7 +1063,7 @@ git push</div><p>Pull before you start work. Command-line sign-in needs a person
 <p>Email: <a href="mailto:molzoo@UJ.ac.za">molzoo@UJ.ac.za</a><br>Lab Email: <a href="mailto:info@molzoolab.co.za">info@molzoolab.co.za</a></p>
 </div>
 </div>
-<p class="footer-note">For lab members only. Please don’t share these pages outside the lab.</p>
+<p class="footer-note">Written by <strong>Matthew G. Adair</strong> &amp; <strong>Peter Teske</strong>. For lab members only. Please don’t share these pages outside the lab.</p>
 </footer>
 </div></div>
 
